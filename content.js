@@ -1307,31 +1307,31 @@ window.UNITS = [
         "title": "改了代碼，腎臟沒變"
       },
       {
-        "t": 70,
+        "t": 94,
         "title": "病變：摸得到的異常組織"
       },
       {
-        "t": 190,
+        "t": 211,
         "title": "疾病：潛伏在身上的傾向"
       },
       {
-        "t": 310,
+        "t": 315,
         "title": "病程：真正發生的過程"
       },
       {
-        "t": 430,
+        "t": 432,
         "title": "症狀、徵象、臨床發現"
       },
       {
-        "t": 570,
+        "t": 543,
         "title": "診斷是一份紀錄"
       },
       {
-        "t": 700,
+        "t": 658,
         "title": "疑似與推翻怎麼記"
       },
       {
-        "t": 810,
+        "t": 787,
         "title": "檢查你們的診斷欄"
       }
     ],
@@ -1414,7 +1414,7 @@ window.UNITS = [
       }
     ],
     "practice": {
-      "intro": "陳先生的資料是虛構的；代碼與門檻都是教學示範，不能用來診斷或申報。",
+      "intro": "陳先生的資料是虛構的；代碼與門檻都是教學示範，不能用來診斷或申報。練習的日期是另一個情境，和影片不同。",
       "items": [
         {
           "q": "下列 8 項，有幾項是「紀錄」？<br>①腎臟的纖維化組織　②慢性腎臟病這個傾向　③多年的病程　④他感到的倦怠　⑤標了 N18.5 的診斷　⑥eGFR 11 的檢驗數據　⑦護理紀錄寫的「雙下肢水腫」　⑧雙下肢水腫的組織",
@@ -1457,7 +1457,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念一：一個病名，拆成五樣東西",
-        "b": "<p>陳先生（虛構案例）的病歷寫著「慢性腎臟病第 5 期，N18.5」（教學示範碼）。這一欄其實塞了五樣東西：</p>\n<table class=\"nt\"><thead><tr><th>東西</th><th>是什麼</th><th>跟病人的關係</th></tr></thead><tbody>\n<tr><td style=\"white-space:nowrap\">病變</td><td>物質：纖維化的腎臟組織</td><td>是病人的<b>部分</b>（<code>BFO_0000050</code> part of）</td></tr>\n<tr><td style=\"white-space:nowrap\">疾病</td><td>傾向：慢性腎臟病</td><td><b>依附</b>在病人身上（<code>RO_0000052</code>），以病變為物質基礎（<code>BFO_0000218</code>）</td></tr>\n<tr><td style=\"white-space:nowrap\">病程</td><td>過程：多年來腎功能下降</td><td>疾病在這段過程中表現出來（<code>BFO_0000054</code>）</td></tr>\n<tr><td style=\"white-space:nowrap\">診斷</td><td>紀錄：醫師在某天的判斷</td><td>這份紀錄<b>關於</b>疾病（<code>IAO_0000136</code>）</td></tr>\n<tr><td style=\"white-space:nowrap\">申報碼</td><td>紀錄上的分類標籤</td><td>標在診斷上，不直接標在人身上</td></tr></tbody></table>\n<p><b>最常寫錯的是病變</b>：它是物質，要用「部分」連到病人。如果誤用給傾向和性質的那種依附關係，推理器會判定矛盾，這點已實際跑過。</p>\n<p>還有一種情況是「有風險但還沒生病」。帶有某個致病基因變異、目前檢查正常的人，有的是<b>易感傾向</b>，不是癌症。兩者不能放進同一份名單。</p>"
+        "b": "<p>陳先生（虛構案例；影片改用尚未透析的林女士，診斷日是 12 月 21 日，拆法相同）的病歷寫著「慢性腎臟病第 5 期，N18.5」（教學示範碼）。這一欄其實塞了五樣東西：</p>\n<table class=\"nt\"><thead><tr><th>東西</th><th>是什麼</th><th>跟病人的關係</th></tr></thead><tbody>\n<tr><td style=\"white-space:nowrap\">病變</td><td>物質：纖維化的腎臟組織</td><td>是病人的<b>部分</b>（<code>BFO_0000050</code> part of）</td></tr>\n<tr><td style=\"white-space:nowrap\">疾病</td><td>傾向：慢性腎臟病</td><td><b>依附</b>在病人身上（<code>RO_0000052</code>），以病變為物質基礎（<code>BFO_0000218</code>）</td></tr>\n<tr><td style=\"white-space:nowrap\">病程</td><td>過程：多年來腎功能下降</td><td>疾病在這段過程中表現出來（<code>BFO_0000054</code>）</td></tr>\n<tr><td style=\"white-space:nowrap\">診斷</td><td>紀錄：醫師在某天的判斷</td><td>這份紀錄<b>關於</b>疾病（<code>IAO_0000136</code>）</td></tr>\n<tr><td style=\"white-space:nowrap\">申報碼</td><td>紀錄上的分類標籤</td><td>標在診斷上，不直接標在人身上</td></tr></tbody></table>\n<p>「部分」和「依附」不同：車輪是車子的部分，顏色依附在車子上。<b>最常寫錯的是病變</b>：它是物質，要用「部分」連到病人。如果誤用給傾向和性質的那種依附關係，推理器會判定矛盾，這點已實際跑過。</p>\n<p>還有一種情況是「有風險但還沒生病」。帶有某個致病基因變異、目前檢查正常的人，有的是<b>易感傾向</b>，不是癌症。兩者不能放進同一份名單。</p>"
       },
       {
         "h": "核心觀念二：症狀、徵象、臨床發現",
@@ -1465,7 +1465,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念三：疑似與推翻，記在診斷上",
-        "b": "<p>林女士（虛構案例）在急診：13:55 乳酸 3.2 mmol/L，14:05 醫師懷疑敗血症，血液培養還沒出來。<b>不確定的是判斷，不是疾病</b>，所以標在診斷紀錄上。</p>\n<table class=\"nt\"><thead><tr><th>情況</th><th>FHIR R4 的確定度代碼</th></tr></thead><tbody>\n<tr><td>疑似，還在查</td><td><code>provisional</code> 或 <code>unconfirmed</code></td></tr>\n<tr><td>幾個可能並列</td><td><code>differential</code></td></tr>\n<tr><td style=\"white-space:nowrap\">確診</td><td><code>confirmed</code></td></tr>\n<tr><td style=\"white-space:nowrap\">已排除</td><td><code>refuted</code></td></tr>\n<tr><td style=\"white-space:nowrap\">打錯了</td><td><code>entered-in-error</code></td></tr></tbody></table>\n<p>每筆診斷至少要有四樣：<b>時間、簽核者、確定度、證據連結</b>。判斷改變時要保留歷史，不要直接蓋掉或刪除，否則之後查不出當時為什麼用那種藥。</p>\n<p>讀別人的資料時也一樣：略過確定度欄位，就會把「已排除」當成「有這個病」。</p>"
+        "b": "<p>林女士（虛構案例）在急診：13:55 乳酸 3.2 mmol/L，14:05 醫師懷疑敗血症，血液培養還沒出來。<b>不確定的是判斷，不是疾病</b>，所以標在診斷紀錄上。</p>\n<table class=\"nt\"><thead><tr><th>情況</th><th>FHIR R4 的確定度代碼</th></tr></thead><tbody>\n<tr><td>疑似，還在查</td><td><code>provisional</code> 或 <code>unconfirmed</code></td></tr>\n<tr><td>幾個可能並列</td><td><code>differential</code></td></tr>\n<tr><td style=\"white-space:nowrap\">確診</td><td><code>confirmed</code></td></tr>\n<tr><td style=\"white-space:nowrap\">已排除</td><td><code>refuted</code></td></tr>\n<tr><td style=\"white-space:nowrap\">打錯了</td><td><code>entered-in-error</code></td></tr></tbody></table>\n<p>每筆診斷至少要有四樣：<b>時間、簽核者、確定度、證據連結</b>。判斷改變時要保留歷史，不要直接蓋掉或刪除，否則之後查不出當時為什麼用那種藥。</p>\n<p>兩位醫師各寫一筆診斷，紀錄是兩筆，病還是一個。診斷日也不是生病的第一天：影片裡 12 月 21 日才寫下診斷，28 日用診斷日去算只有 7 天，但 9 月那次檢驗就已經偏低。</p>\n<p>讀別人的資料時也一樣：略過確定度欄位，就會把「已排除」當成「有這個病」。</p>"
       },
       {
         "h": "常見誤解",
@@ -1581,31 +1581,31 @@ window.UNITS = [
         "title": "開了，不等於給了"
       },
       {
-        "t": 70,
+        "t": 91,
         "title": "檢體、檢驗、數據：三件事"
       },
       {
-        "t": 190,
+        "t": 199,
         "title": "內容只有一份，載體可以很多"
       },
       {
-        "t": 310,
+        "t": 297,
         "title": "計畫、執行、取消分開記"
       },
       {
-        "t": 450,
+        "t": 425,
         "title": "用一條查詢找出漏接的醫囑"
       },
       {
-        "t": 570,
+        "t": 547,
         "title": "簽下去，責任就產生了"
       },
       {
-        "t": 700,
+        "t": 672,
         "title": "24 小時、5 年、7 年各管什麼"
       },
       {
-        "t": 820,
+        "t": 790,
         "title": "檢查你們的簽核與代理"
       }
     ],
@@ -1716,11 +1716,11 @@ window.UNITS = [
       },
       {
         "h": "核心觀念一：檢體、檢驗、數據是三件事",
-        "b": "<p>陳先生（虛構案例）抽血驗血鉀，這裡有三件事：</p>\n<table class=\"nt\"><thead><tr><th>東西</th><th>種類</th><th>可能怎麼出錯</th></tr></thead><tbody>\n<tr><td>血液裡的鉀濃度</td><td>特徵（性質）</td><td>抽血過程造成溶血（紅血球破掉，裡面的鉀跑出來，數值會偏高），試管裡的濃度和身體裡不同</td></tr>\n<tr><td style=\"white-space:nowrap\">上機檢驗</td><td>過程</td><td>儀器沒校正、檢體放太久</td></tr>\n<tr><td>5.8 mmol/L</td><td>資訊內容</td><td>單位遺失、傳到別的病人</td></tr></tbody></table>\n<p>FHIR 的 Observation 對應的是<b>第三個</b>。發現溶血時，要更正的是紀錄，不能當成病人的血鉀下降了。</p>\n<p>資訊還有一個特點：<b>內容一份，載體可以很多</b>。同一筆 5.8 可以在主機、備份、列印紙上。所以問「病歷放在哪裡」，要一路問到備份、暫存檔，以及送到外部 AI 服務的那一份。電子病歷辦法第 8 條要求雲端的資料儲存地點設在我國境內，經核准者除外；備份與暫存也建議放在境內（這一句參考衛福部給護理機構的注意事項，醫院怎麼適用請法遵確認）。</p>"
+        "b": "<p>陳先生（虛構案例，影片裡叫「病人 A」）抽血驗血鉀，這裡有三件事：</p>\n<table class=\"nt\"><thead><tr><th>東西</th><th>種類</th><th>可能怎麼出錯</th></tr></thead><tbody>\n<tr><td>血液裡的鉀濃度</td><td>特徵（性質）</td><td>抽血過程造成溶血（紅血球破掉，裡面的鉀跑出來，數值會偏高），試管裡的濃度和身體裡不同</td></tr>\n<tr><td style=\"white-space:nowrap\">上機檢驗</td><td>過程</td><td>儀器沒校正、檢體放太久</td></tr>\n<tr><td>5.8 mmol/L</td><td>資訊內容</td><td>單位遺失、傳到別的病人</td></tr></tbody></table>\n<p>FHIR 的 Observation 對應的是<b>第三個</b>。發現溶血時，要更正的是紀錄，不能當成病人的血鉀下降了。</p>\n<p>資訊還有一個特點：<b>內容一份，載體可以很多</b>。同一筆 5.8 可以在主機、備份、列印紙上。所以問「病歷放在哪裡」，要一路問到備份、暫存檔，以及送到外部 AI 服務的那一份。電子病歷辦法第 8 條要求雲端的資料儲存地點設在我國境內，經核准者除外；備份與暫存也建議放在境內（這一句參考衛福部給護理機構的注意事項，醫院怎麼適用請法遵確認）。</p>"
       },
       {
         "h": "核心觀念二：計畫、執行、取消，各記一筆",
-        "b": "<p>常見的錯誤，是只有一張醫囑表，再加一個狀態欄。只要有一支報表忘了排除「已取消」，沒做過的手術就會被算成做過。比較穩的做法是分成三種紀錄：</p>\n<ul><li><b>計畫</b>：醫囑本身。FHIR 用 MedicationRequest、ServiceRequest。</li>\n<li><b>執行</b>：真的做了。給藥用 MedicationAdministration，處置用 Procedure。</li>\n<li><b>取消</b>：也是真的發生過的動作，要記時間、誰取消、為什麼。</li></ul>\n<p><b>放到 FHIR 時：</b>取消醫囑，把 <code>ServiceRequest.status</code> 改成 <code>revoked</code>，<code>MedicationRequest.status</code> 改成 <code>cancelled</code> 或 <code>stopped</code>，誰、何時、為什麼可用 Provenance 記。有些系統會送 <code>status: not-done</code> 的 Procedure 或 MedicationAdministration，意思是「確定沒做」，算件數時一定要排除。</p>\n<p>分開之後，漏接就能查出來。下面這條查詢，連同 IAO 的類別階層一起載入，用上方三張醫囑實際跑過，只列出 <code>Order2</code>（沒載入階層就查不到任何一張）：</p>\n<pre class=\"cy plain\" data-raw>SELECT ?order WHERE {\n  ?order a/rdfs:subClassOf* iao:0000033 .          # 指示類資訊，含醫囑\n  FILTER NOT EXISTS { ?done ex:carriesOut ?order }\n  FILTER NOT EXISTS { ?stop ex:cancels    ?order }\n}</pre>\n<p><code>a/rdfs:subClassOf*</code> 是「屬於這一類，或它底下任何一層」。</p>\n<p>正式使用還要加三個條件：只看醫囑類別；預定時間已經過了，不然會把明天的醫囑也列成漏接；已記錄「確定沒做」（<code>not-done</code>）的也要排除，它有人處理過，不是漏接。</p>"
+        "b": "<p>常見的錯誤，是只有一張醫囑表，再加一個狀態欄。只要有一支報表忘了排除「已取消」，沒做過的手術就會被算成做過。比較穩的做法是分成三種紀錄：</p>\n<ul><li><b>計畫</b>：醫囑本身。FHIR 用 MedicationRequest、ServiceRequest。</li>\n<li><b>執行</b>：真的做了。給藥用 MedicationAdministration，處置用 Procedure。</li>\n<li><b>取消</b>：也是真的發生過的動作，要記時間、誰取消、為什麼。</li></ul>\n<p><b>放到 FHIR 時：</b>取消醫囑，把 <code>ServiceRequest.status</code> 改成 <code>revoked</code>，<code>MedicationRequest.status</code> 改成 <code>cancelled</code> 或 <code>stopped</code>，誰、何時、為什麼可用 Provenance 記。有些系統會送 <code>status: not-done</code> 的 Procedure 或 MedicationAdministration，意思是「確定沒做」，算件數時一定要排除。</p>\n<p>分開之後，漏接就能查出來。下面這條查詢，連同 IAO 的類別階層一起載入，用上方三張醫囑實際跑過，只列出 <code>Order2</code>（沒載入階層就查不到任何一張）：</p>\n<pre class=\"cy plain\" data-raw>SELECT ?order WHERE {\n  ?order a/rdfs:subClassOf* iao:0000033 .          # 指示類資訊，含醫囑\n  FILTER NOT EXISTS { ?done ex:carriesOut ?order }\n  FILTER NOT EXISTS { ?stop ex:cancels    ?order }\n}</pre>\n<p><code>a/rdfs:subClassOf*</code> 是「屬於這一類，或它底下任何一層」。</p>\n<p>正式使用還要加三個條件：只看醫囑類別；預定時間已經過了，不然會把明天的醫囑也列成漏接；已記錄「確定沒做」（<code>not-done</code>）的也要排除，它有人處理過，不是漏接。</p>\n<p><b>查到 0 筆時先別放心。</b>放一張故意漏接的測試單，確認查詢真的列得出來。查到的單子也只代表<b>沒有紀錄</b>，不等於病人沒拿到藥；它告訴你該追哪一張，不可以讓系統自動補給。</p>"
       },
       {
         "h": "核心觀念三：簽下去，責任就產生了",
@@ -1728,7 +1728,7 @@ window.UNITS = [
       },
       {
         "h": "24 小時、5 年、7 年：各管什麼",
-        "b": "<table class=\"nt\"><thead><tr><th>對象</th><th>規定</th><th>適用範圍與依據</th></tr></thead><tbody>\n<tr><td style=\"white-space:nowrap\">電子簽章</td><td>24 小時內完成</td><td>從病歷製作後起算；用醫事人員憑證，或符合電子簽章法的其他方式（電子病歷辦法第 11、12 條）。因故無法如期完成時，由醫院用醫事機構憑證代替，除有特殊情形外，本人事後補簽（第 11 條第 2 項）</td></tr>\n<tr><td style=\"white-space:nowrap\">口頭醫囑</td><td>24 小時內補書面紀錄</td><td>只限緊急時先用口頭囑咐的情況（醫療法第 68 條）</td></tr>\n<tr><td style=\"white-space:nowrap\">病歷本體</td><td>至少 7 年</td><td>未成年者至少到成年後 7 年；人體試驗病歷永久保存（醫療法第 70 條）</td></tr>\n<tr><td>電子病歷六大管理機制的執行紀錄</td><td>至少 5 年</td><td>例如權限管控、緊急應變的執行紀錄，不是病歷（電子病歷辦法第 3 條）</td></tr>\n<tr><td>存取、增刪、查閱、複製紀錄</td><td>病歷保存期間內都要留</td><td>所以不能只設 5 年（同辦法第 13 條）</td></tr>\n<tr><td>電子病歷的移轉、銷毀紀錄</td><td>至少 5 年</td><td>同辦法第 14、16 條</td></tr></tbody></table>\n<p>兩個 24 小時管的是不同的事：一個是簽章，一個是把口頭指示補成文字。這張表只供教學，實際適用由院內法遵與病歷管理單位判斷。</p>"
+        "b": "<table class=\"nt\"><thead><tr><th>對象</th><th>規定</th><th>適用範圍與依據</th></tr></thead><tbody>\n<tr><td style=\"white-space:nowrap\">電子簽章</td><td>24 小時內完成</td><td>從病歷製作後起算；用醫事人員憑證，或符合電子簽章法的其他方式（電子病歷辦法第 11、12 條）。因故無法如期完成時，由醫院用醫事機構憑證代替，除有特殊情形外，本人事後補簽（第 11 條第 2 項）</td></tr>\n<tr><td style=\"white-space:nowrap\">口頭醫囑</td><td>24 小時內補書面紀錄</td><td>只限緊急時先用口頭囑咐的情況（醫療法第 68 條）</td></tr>\n<tr><td style=\"white-space:nowrap\">病歷本體</td><td>至少 7 年</td><td>檢查、檢驗報告也算病歷（醫療法第 67 條）。未成年者至少到成年後 7 年；人體試驗病歷永久保存（第 70 條）</td></tr>\n<tr><td>電子病歷六大管理機制的執行紀錄</td><td>至少 5 年</td><td>例如權限管控、緊急應變的執行紀錄，不是病歷（電子病歷辦法第 3 條）</td></tr>\n<tr><td>存取、增刪、查閱、複製紀錄</td><td>病歷保存期間內都要留</td><td>所以不能只設 5 年（同辦法第 13 條）</td></tr>\n<tr><td>電子病歷的移轉、銷毀紀錄</td><td>至少 5 年</td><td>同辦法第 14、16 條</td></tr></tbody></table>\n<p>這張表混了兩種數字：24 小時是<b>多久內要完成</b>，5 年和 7 年是<b>要留多久</b>。兩個 24 小時管的也是不同的事：一個是簽章，一個是把口頭指示補成文字。這張表只供教學，實際適用由院內法遵與病歷管理單位判斷。</p>"
       },
       {
         "h": "常見誤解與到職後怎麼用",
@@ -1791,7 +1791,7 @@ window.UNITS = [
         "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121"
       },
       {
-        "t": "醫療法（第 68、70 條）",
+        "t": "醫療法（第 67、68、70 條）",
         "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020021"
       },
       {
@@ -1836,31 +1836,31 @@ window.UNITS = [
         "title": "一支血鉀，四個名字"
       },
       {
-        "t": 90,
+        "t": 91,
         "title": "兩兩對照為什麼會失控"
       },
       {
-        "t": 200,
+        "t": 190,
         "title": "五套代碼各管一件事"
       },
       {
-        "t": 330,
+        "t": 313,
         "title": "OBO 原則：先共用，再自建"
       },
       {
-        "t": 450,
+        "t": 414,
         "title": "一句好定義怎麼寫"
       },
       {
-        "t": 570,
+        "t": 534,
         "title": "讓機器找出缺漏"
       },
       {
-        "t": 690,
+        "t": 643,
         "title": "真實會踩到的三個坑"
       },
       {
-        "t": 810,
+        "t": 762,
         "title": "到職後的第一張對照表"
       }
     ],
@@ -1996,11 +1996,11 @@ window.UNITS = [
       },
       {
         "h": "定義怎麼寫，缺漏怎麼抓",
-        "b": "\n<p>好定義只有一句：<b>A 是具有特徵 C 的 B</b>。B 是它的上一層類別，C 是它和兄弟類別不同的地方。文字裡的 B，要和程式裡的父類一致。</p>\n<pre class=\"cy plain\" data-raw># 前綴宣告省略\ndh:SerumPotassiumMeasurementDatum a owl:Class ;\n    rdfs:subClassOf dh:LabMeasurementDatum ;\n    rdfs:label \"血清鉀量測數據\"@zh-Hant ;\n    iao:0000115 \"一種檢驗量測數據，關於病人血清或血漿檢體中的鉀離子濃度。\"@zh-Hant ;\n    dh:hasLOINCCode \"2823-3\" .</pre>\n<p>這裡 B 是「檢驗量測數據」，C 是「關於血清或血漿檢體中的鉀離子濃度」。<code>iao:0000115</code> 是存放文字定義的官方屬性。</p>\n<p>類別一多，人眼看不完，就寫一支檢查去「找違規」：</p>\n<pre class=\"cy plain\" data-raw># 列出沒有文字定義的院內類別\nSELECT ?cls WHERE {\n  ?cls a owl:Class .\n  FILTER(STRSTARTS(STR(?cls), \"https://ontology.tw-hospital-example.org/core#\"))\n  FILTER NOT EXISTS { ?cls iao:0000115 ?def }\n}</pre>\n<p>查到幾列，就是幾個類別缺定義。<code>robot verify</code> 也用這個規則：只要回傳任何一列，就以失敗結束。教材附的原版本體跑這支查詢會回 14 列，所以<b>原版範例也還沒過關</b>。工具下載裡的新版專案已補齊，同一個查詢只回 0 列。</p>"
+        "b": "\n<p>好定義只有一句：<b>A 是具有特徵 C 的 B</b>。B 是它的上一層類別，C 是它和兄弟類別不同的地方。文字裡的 B，要和程式裡的父類一致。</p>\n<pre class=\"cy plain\" data-raw># 前綴宣告省略\ndh:SerumPotassiumMeasurementDatum a owl:Class ;\n    rdfs:subClassOf dh:LabMeasurementDatum ;\n    rdfs:label \"血清鉀量測數據\"@zh-Hant ;\n    iao:0000115 \"一種檢驗量測數據，關於病人血清或血漿檢體中的鉀離子濃度。\"@zh-Hant ;\n    dh:hasLOINCCode \"2823-3\" .</pre>\n<p>這裡 B 是「檢驗量測數據」，C 是「關於血清或血漿檢體中的鉀離子濃度」。<code>iao:0000115</code> 是存放文字定義的官方屬性。</p>\n<p>類別一多，人眼看不完，就寫一支檢查去「找違規」：</p>\n<pre class=\"cy plain\" data-raw># 列出沒有文字定義的院內類別\nSELECT ?cls WHERE {\n  ?cls a owl:Class .\n  FILTER(STRSTARTS(STR(?cls), \"https://ontology.tw-hospital-example.org/core#\"))\n  FILTER NOT EXISTS { ?cls iao:0000115 ?def }\n}</pre>\n<p>查到幾列，就是幾個類別缺定義。<code>robot verify</code> 也用這個規則：只要回傳任何一列，就以失敗結束。教材附的原版本體跑這支查詢會回 14 列，所以<b>原版範例也還沒過關</b>。工具下載裡的新版專案已補齊，同一個查詢只回 0 列。</p>\n<p><b>0 列要先證明是真的</b>：沒餵檔案也會是 0 列。先數一數餵進幾個詞，再故意放一個沒寫定義的詞，看它會不會回 1 列。這支查詢只看有沒有寫，「血鉀就是血鉀」這種循環定義它會放行，寫得對不對仍要人看。</p>\n<p><b>編號發出去就不換意思。</b>意思要換，就發新編號；舊的標成停用，不要刪除，也不要拿去給別的詞用。</p>"
       },
       {
         "h": "常見誤解",
-        "b": "<ul>\n<li><b>「有對照表就等於對齊了。」</b>對照表只記錄代碼關係。檢體、單位、計算公式不同，數值還是不能直接比。</li>\n<li><b>「同名就可以標成完全相同。」</b>「檢驗項目」和「檢驗值」是兩種東西。把院內類別和 LOINC 代碼畫上等號，會把項目和結果混在一起。用一個屬性記下代碼就好。</li>\n<li><b>「查到藥品分類，就能推出風險。」</b>化學本體 ChEBI 把 ibuprofen 標為 NSAID（非類固醇消炎止痛藥），但沒有標腎毒性。用藥風險要用藥師核定的清單。</li>\n<li><b>「離線驗證查不到代碼，就是代碼錯。」</b>TW Core 套件裡的 ICD-10-CM 只列出 11 個代碼，查不到 N18.5 很正常。完整清單在全國專門術語服務平臺。</li>\n</ul>"
+        "b": "<ul>\n<li><b>「有對照表就等於對齊了。」</b>對照表只記錄代碼關係。檢體、單位、計算公式不同，數值還是不能直接比。</li>\n<li><b>「同名就可以標成完全相同。」</b>「檢驗項目」和「檢驗值」是兩種東西。把院內類別和 LOINC 代碼畫上等號，會把項目和結果混在一起。用一個屬性記下代碼就好。同樣地，只看診斷代碼、不看它記在哪一欄的系統，會把家族病史算到病人自己身上。</li>\n<li><b>「查到藥品分類，就能推出風險。」</b>化學本體 ChEBI 把 ibuprofen 標為 NSAID（非類固醇消炎止痛藥），但沒有標腎毒性。用藥風險要用藥師核定的清單。</li>\n<li><b>「離線驗證查不到代碼，就是代碼錯。」</b>TW Core 套件裡的 ICD-10-CM 只列出 11 個代碼，查不到 N18.5 很正常。完整清單在全國專門術語服務平臺。</li>\n</ul>"
       },
       {
         "h": "到職後怎麼用",
@@ -2063,6 +2063,10 @@ window.UNITS = [
         "url": "https://obofoundry.org/principles/fp-000-summary.html"
       },
       {
+        "t": "OBO Foundry 原則：詞的意思要穩定",
+        "url": "https://obofoundry.org/principles/fp-019-term-stability.html"
+      },
+      {
         "t": "ROBOT verify 說明",
         "url": "https://robot.obolibrary.org/verify"
       },
@@ -2120,31 +2124,31 @@ window.UNITS = [
         "title": "格式全對，為什麼還會用錯"
       },
       {
-        "t": 95,
+        "t": 96,
         "title": "一次抽血拆成幾張資料卡"
       },
       {
-        "t": 215,
+        "t": 200,
         "title": "逐欄讀一筆血鉀"
       },
       {
-        "t": 345,
+        "t": 315,
         "title": "狀態欄位會翻轉意思"
       },
       {
-        "t": 460,
+        "t": 422,
         "title": "R4、TW Core、衍生指引三層"
       },
       {
-        "t": 580,
+        "t": 567,
         "title": "證據要放對欄位"
       },
       {
-        "t": 700,
+        "t": 661,
         "title": "驗證器抓得到與抓不到的"
       },
       {
-        "t": 815,
+        "t": 792,
         "title": "到職後怎麼驗收介面"
       }
     ],
@@ -2253,7 +2257,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念：一次抽血，拆成幾張資料卡",
-        "b": "\n<p>陳先生（虛構案例）12 月 30 日透析前抽血，血鉀 4.9。醫師看過報告後續開降壓藥，並轉診到腎臟科。這段過程送出去，會變成好幾張資料卡：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>FHIR 資源</th><th>裝什麼</th><th>不等於</th></tr>\n<tr><td><code>Patient</code></td><td>病人的基本資料紀錄</td><td>病人這個人</td></tr>\n<tr><td><code>Observation</code></td><td>一次量到的數值</td><td>病人體內此刻的血鉀</td></tr>\n<tr><td><code>Condition</code></td><td>醫師寫下的診斷或問題</td><td>腎臟的病變本身</td></tr>\n<tr><td><code>MedicationRequest</code></td><td>開藥的指示</td><td>病人已經吃藥</td></tr>\n<tr><td><code>ServiceRequest</code></td><td>轉診或檢查的申請</td><td>對方已經收治</td></tr>\n<tr><td><code>Provenance</code></td><td>誰在何時建立或簽署</td><td>內容一定正確</td></tr></table></div>\n<p><b>依據要放對欄位。</b>處方和轉診單都能附上「我參考了哪一筆檢驗」，但兩張卡片的欄位名稱不同，抄錯不一定會報錯：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>誰要引用檢驗</th><th>欄位名稱</th></tr>\n<tr><td>處方 <code>MedicationRequest</code></td><td><code>supportingInformation</code></td></tr>\n<tr><td>轉診或檢查申請 <code>ServiceRequest</code></td><td><code>supportingInfo</code></td></tr></table></div>\n<p>這些卡片都是<b>紀錄</b>。透析之後體內血鉀會改變，但早上那筆 4.9 不會跟著變。這個分別在<a href=\"#u05\">單元 5</a>與<a href=\"#u06\">單元 6</a>講得更細。</p>\n<p>所以常見的分工是兩層：FHIR 負責送，語意層負責弄清楚每一筆是什麼，再做檢查。</p>"
+        "b": "\n<p>陳先生（虛構案例，影片裡叫「病人 A」）12 月 30 日透析前抽血，血鉀 4.9。同一天，醫師寫下診斷、開了一張處方並附上參考的檢驗，又轉診到腎臟科。這段過程送出去，會變成好幾張資料卡：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>FHIR 資源</th><th>裝什麼</th><th>不等於</th></tr>\n<tr><td><code>Patient</code></td><td>病人的基本資料紀錄</td><td>病人這個人</td></tr>\n<tr><td><code>Observation</code></td><td>一次量到的數值</td><td>病人體內此刻的血鉀</td></tr>\n<tr><td><code>Condition</code></td><td>醫師寫下的診斷或問題</td><td>腎臟的病變本身</td></tr>\n<tr><td><code>MedicationRequest</code></td><td>開藥的指示</td><td>病人已經吃藥</td></tr>\n<tr><td><code>ServiceRequest</code></td><td>轉診或檢查的申請</td><td>對方已經收治</td></tr>\n<tr><td><code>Provenance</code></td><td>誰在何時建立或簽署</td><td>內容一定正確</td></tr></table></div>\n<p><b>依據要放對欄位。</b>處方和轉診單都能附上「我參考了哪一筆檢驗」，但兩張卡片的欄位名稱不同：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>誰要引用檢驗</th><th>欄位名稱</th></tr>\n<tr><td>處方 <code>MedicationRequest</code></td><td><code>supportingInformation</code></td></tr>\n<tr><td>轉診或檢查申請 <code>ServiceRequest</code></td><td><code>supportingInfo</code></td></tr></table></div>\n<p>欄位名稱抄錯時，寬鬆讀取的程式只會讀到空值，不會提醒；官方驗證器抓得到。整欄都沒寫，兩邊都不會報錯，因為這一欄不是必填，要自己寫規則檢查。</p>\n<p>這些卡片都是<b>紀錄</b>。透析之後體內血鉀會改變，但早上那筆 4.9 不會跟著變。這個分別在<a href=\"#u05\">單元 5</a>與<a href=\"#u06\">單元 6</a>講得更細。</p>\n<p>所以常見的分工是兩層：FHIR 負責送，語意層負責弄清楚每一筆是什麼，再做檢查。</p>"
       },
       {
         "h": "逐欄讀一筆血鉀",
@@ -2261,15 +2265,15 @@ window.UNITS = [
       },
       {
         "h": "三層要求與必填欄位",
-        "b": "\n<p>要求一層一層往上加：<b>FHIR R4</b> 是國際共通底層；<b>TW Core IG</b> 是臺灣的共同規則，現行 1.0.0 版在 2025-12-10 發布，狀態是試行；<b>衍生指引</b>再依用途加規則。</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>資料</th><th>TW Core 1.0.0 比 R4 多要求的欄位</th></tr>\n<tr><td>病人</td><td>識別碼、性別、生日、姓名</td></tr>\n<tr><td>診斷</td><td><code>clinicalStatus</code>、<code>category</code></td></tr>\n<tr><td>檢驗</td><td><code>category</code>、<code>subject</code>、採檢時間；沒有子項目時，還要有數值或缺值原因</td></tr>\n<tr><td>轉診單</td><td><code>code</code></td></tr></table></div>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>衍生指引</th><th>用途</th><th>發布單位</th></tr>\n<tr><td>TWCI 1.0.2</td><td>重大傷病</td><td>健保署</td></tr>\n<tr><td>TWNGS 1.0.0</td><td>基因定序</td><td>健保署</td></tr>\n<tr><td>TWPAS 1.3.1</td><td>事前審查</td><td>健保署</td></tr>\n<tr><td>EMPD 0.2.3</td><td>電子處方箋</td><td>健保署</td></tr>\n<tr><td>EMR IG 0.2.0</td><td>電子病歷交換單張</td><td>衛福部</td></tr>\n<tr><td>TW LTC 1.1.0</td><td>長照</td><td>經濟部產業發展署</td></tr></table></div>\n<p><b>注意版本落差</b>：健保署四項與 EMR IG 目前都建立在 TW Core 0.3.2，不是 1.0.0。同一家醫院會同時面對兩個底層版本，介面清單要記下版本。</p>\n<p class=\"src\">版本為 2026-12-30 查得，開工前請到工作台的<a href=\"#work/fhir\">FHIR 速查</a>與官方頁重新確認。</p>"
+        "b": "\n<p>要求一層一層往上加：<b>FHIR R4</b> 是國際共通底層；<b>TW Core IG</b> 是臺灣的共同規則，現行 1.0.0 版在 2025-12-10 發布，狀態是試行；<b>衍生指引</b>再依用途加規則。</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>資料</th><th>TW Core 1.0.0 比 R4 多要求的欄位</th></tr>\n<tr><td>病人</td><td>識別碼、性別、生日、姓名</td></tr>\n<tr><td>診斷</td><td><code>clinicalStatus</code>、<code>category</code></td></tr>\n<tr><td>檢驗</td><td><code>category</code>、<code>subject</code>、採檢時間；沒有子項目時，還要有數值或缺值原因</td></tr>\n<tr><td>轉診單</td><td><code>code</code></td></tr></table></div>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>衍生指引</th><th>用途</th><th>發布單位</th></tr>\n<tr><td>TWCI 1.0.2</td><td>重大傷病</td><td>健保署</td></tr>\n<tr><td>TWNGS 1.0.0</td><td>基因定序</td><td>健保署</td></tr>\n<tr><td>TWPAS 1.3.1</td><td>事前審查</td><td>健保署</td></tr>\n<tr><td>EMPD 0.2.3</td><td>電子處方箋</td><td>健保署</td></tr>\n<tr><td>EMR IG 0.2.0</td><td>電子病歷交換單張</td><td>衛福部</td></tr>\n<tr><td>TW LTC 1.1.0</td><td>長照</td><td>經濟部產業發展署</td></tr></table></div>\n<p>不必背表，讀資料時照著問。<b>檢驗五題</b>：能不能用、是哪一類、量什麼、誰的、什麼時候採檢；其中「哪一類、誰的、採檢時間」是 TW Core 才加的必填。<b>診斷三題</b>：誰的、現在還有沒有、是哪一類；後兩題是 TW Core 才加的必填。</p>\n<p><b>注意版本落差</b>：健保署四項與 EMR IG 目前都建立在 TW Core 0.3.2，不是 1.0.0。同一家醫院會同時面對兩個底層版本，介面清單要記下版本。</p>\n<p class=\"src\">版本為 2026-12-30 查得，開工前請到工作台的<a href=\"#work/fhir\">FHIR 速查</a>與官方頁重新確認。</p>"
       },
       {
         "h": "常見誤解",
-        "b": "<ul>\n<li><b>「驗證通過就能用。」</b>本站的練習範例用官方驗證器檢查：處方引用<b>別的病人</b>的血鉀、引用過期的檢驗，結果都是 0 個錯誤。格式與內容要分開檢查，內容檢查見<a href=\"#u09\">單元 9</a>與<a href=\"#u12\">單元 12</a>。</li>\n<li><b>「狀態欄位可以晚點再處理。」</b><code>status</code>、<code>intent</code>、<code>clinicalStatus</code>、<code>verificationStatus</code> 都是修飾欄位。略過它們，已取消的處方會變成有效，已排除的診斷會變成確診。</li>\n<li><b>「疑似診斷填 suspected。」</b>R4 的診斷確定度沒有這個代碼。可用的是 <code>unconfirmed</code>、<code>provisional</code>、<code>differential</code>、<code>confirmed</code>、<code>refuted</code>、<code>entered-in-error</code>。</li>\n<li><b>「寫了 meta.profile 就算符合 TW Core。」</b>那只是宣告。要附驗證報告。</li>\n</ul>"
+        "b": "<ul>\n<li><b>「驗證通過就能用。」</b>本站的練習範例用官方驗證器檢查：處方引用<b>別的病人</b>的血鉀、引用過期的檢驗，或把 4.9 打成 49，結果都是 0 個錯誤。引用已取消的處方、標成輸入錯誤的檢驗，也是 0 個錯誤，因為那些本來就是合法的狀態。格式與內容要分開檢查，內容檢查見<a href=\"#u09\">單元 9</a>與<a href=\"#u12\">單元 12</a>。</li>\n<li><b>「狀態欄位可以晚點再處理。」</b><code>status</code>、<code>intent</code>、<code>clinicalStatus</code>、<code>verificationStatus</code> 都是修飾欄位。略過它們，已取消的處方會變成有效，已排除的診斷會變成確診。</li>\n<li><b>「疑似診斷填 suspected。」</b>R4 的診斷確定度沒有這個代碼。可用的是 <code>unconfirmed</code>、<code>provisional</code>、<code>differential</code>、<code>confirmed</code>、<code>refuted</code>、<code>entered-in-error</code>。</li>\n<li><b>「寫了 meta.profile 就算符合 TW Core。」</b>那只是宣告。要附驗證報告。</li>\n</ul>"
       },
       {
         "h": "到職後怎麼用",
-        "b": "<ol>\n<li>打開工作台的<a href=\"#work/fhir\">FHIR 速查</a>，先熟悉 Patient、Observation、Condition 三列，其他用到再查。</li>\n<li>拿一筆<b>測試環境的合成資料</b>，照上面的順序讀：狀態、病人、代碼、數值與單位、時間。讀不出來的欄位記下來問廠商。</li>\n<li>在<a href=\"#work/visit\">訪談與盤點</a>的介面清單，補上每個介面用的 FHIR 版本與指引版本。</li>\n<li>驗收時要求三樣東西：驗證器報告、缺欄位的反例、取消與更正的反例。只給成功案例不算驗收。</li>\n</ol>"
+        "b": "<ol>\n<li>打開工作台的<a href=\"#work/fhir\">FHIR 速查</a>，先熟悉 Patient、Observation、Condition 三列，其他用到再查。</li>\n<li>拿一筆<b>測試環境的合成資料</b>，照上面的順序讀：狀態、病人、代碼、數值與單位、時間。讀不出來的欄位記下來問廠商。</li>\n<li>在<a href=\"#work/visit\">訪談與盤點</a>的介面清單，補上每個介面用的 FHIR 版本與指引版本。</li>\n<li>驗收時要求三樣東西：驗證器報告、缺欄位的反例、取消與更正的反例。只給成功案例不算驗收。判定標準：缺欄位的要擋下，並說出錯在哪一格；取消與更正過的，不能還在用舊的那一版。</li>\n</ol>"
       },
       {
         "h": "教材更正",
@@ -2378,38 +2382,38 @@ window.UNITS = [
     "tags": "語意閘道、檢核規則、三種結果、冪等、SMART on FHIR、介面整合",
     "status": "planned",
     "estDur": "約 15 分鐘",
-    "segWord": "步驟",
+    "segWord": "小節",
     "sections": [
       {
         "t": 0,
         "title": "舊系統不停，在旁邊加一道關卡"
       },
       {
-        "t": 90,
+        "t": 114,
         "title": "三種接法怎麼選"
       },
       {
-        "t": 210,
+        "t": 230,
         "title": "收件、對碼、轉譯"
       },
       {
-        "t": 330,
+        "t": 343,
         "title": "檢核：三包血鉀，三種結果"
       },
       {
-        "t": 480,
+        "t": 468,
         "title": "送審前與放行前，各查一次"
       },
       {
-        "t": 600,
+        "t": 552,
         "title": "重送與停機怎麼辦"
       },
       {
-        "t": 710,
+        "t": 670,
         "title": "規則會漏掉什麼"
       },
       {
-        "t": 820,
+        "t": 763,
         "title": "到職後先做唯讀試點"
       }
     ],
@@ -2524,7 +2528,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念：同一筆血鉀，三種結果",
-        "b": "\n<p>想像機場安檢。行李沒問題就通過；帶了不能帶的東西就退回；看不清楚的，請人打開來看。閘道對資料做一樣的事。</p>\n<p>檢驗系統送來陳先生（虛構案例）的血鉀，醫師要續開降壓藥。只改一個地方，結果就不同（最後一列是另一種常見情況）：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>送來的資料</th><th>結果</th><th>接下來誰處理</th></tr>\n<tr><td>血鉀 4.9 <code>mmol/L</code>，當天、正式結果</td><td><b>通過</b></td><td>往下送</td></tr>\n<tr><td>同一筆，單位寫成 <code>mg/dL</code></td><td><b>擋下</b></td><td>退回檢驗介面修正</td></tr>\n<tr><td>最新血鉀是 5.8，資料完整</td><td><b>轉人工</b></td><td>腎臟科或主治醫師覆核</td></tr>\n<tr><td>近期做過透析，但沒有長期透析的診斷紀錄</td><td><b>轉人工</b></td><td>主治醫師確認是短期還是長期透析，兩者都有可能</td></tr></table></div>\n<p><b>攔的是動作，不是報告。</b>轉人工或擋下的是「這張處方能不能自動往下送」。檢驗報告照原路徑立刻給臨床看，院內的危急值通報也照常走，不能等閘道處理完。</p>\n<p>5.5 以上要覆核是<b>教學示範門檻</b>，實際數值由院內醫師與檢驗科核定。</p>\n<p>有兩條原則不能妥協。第一，<b>查不到不等於沒問題</b>：沒有藥品代碼、找不到病人，一律擋下。這和<a href=\"#u03\">單元 3</a>談的「沒寫不等於沒有」是同一件事。第二，<b>轉人工要指定職類</b>，不能丟進沒有人看的信箱。</p>"
+        "b": "\n<p>想像機場安檢。行李沒問題就通過；帶了不能帶的東西就退回；看不清楚的，請人打開來看。閘道對資料做一樣的事。</p>\n<p>檢驗系統送來陳先生（虛構案例，影片裡叫「病人 A」）的血鉀，醫師要續開降壓藥。只改一個地方，結果就不同（最後一列是另一種常見情況）：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>送來的資料</th><th>結果</th><th>接下來誰處理</th></tr>\n<tr><td>血鉀 4.9 <code>mmol/L</code>，當天、正式結果</td><td><b>通過</b></td><td>往下送</td></tr>\n<tr><td>同一筆，單位寫成 <code>mg/dL</code></td><td><b>擋下</b></td><td>退回檢驗介面修正</td></tr>\n<tr><td>最新血鉀是 5.8，資料完整</td><td><b>轉人工</b></td><td>腎臟科或主治醫師覆核</td></tr>\n<tr><td>近期做過透析，但沒有長期透析的診斷紀錄</td><td><b>轉人工</b></td><td>主治醫師確認是短期還是長期透析，兩者都有可能</td></tr></table></div>\n<p><b>判斷順序</b>：先問資料有沒有錯，再問有沒有碰到停止條件，其中一個「有」就擋下；都沒有，再問要不要人判斷，要就轉人工，不用才通過。擋下時要寫清楚原因，看的人才知道該先修資料，還是先處理病人。</p>\n<p><b>攔的是動作，不是報告。</b>轉人工或擋下的是「這張處方能不能自動往下送」。檢驗報告照原路徑立刻給臨床看，院內的危急值通報也照常走，不能等閘道處理完。</p>\n<p>5.5 以上要覆核、6.5 以上停止，都是<b>教學示範門檻</b>，實際數值由院內醫師與檢驗科核定。</p>\n<p>有兩條原則不能妥協。第一，<b>查不到不等於沒問題</b>：沒有藥品代碼、找不到病人，一律擋下。這和<a href=\"#u03\">單元 3</a>談的「沒寫不等於沒有」是同一件事。第二，<b>轉人工要指定職類</b>，不能丟進沒有人看的信箱。</p>"
       },
       {
         "h": "舊系統不用改寫：三種接法",
@@ -2532,7 +2536,7 @@ window.UNITS = [
       },
       {
         "h": "檢查兩次，重送只算一次",
-        "b": "\n<p><b>送審前</b>查資料夠不夠完整、有沒有引用錯人；<b>放行前</b>再查有沒有人簽核。如果送審時就要求簽名，草稿永遠送不到能簽名的人手上。</p>\n<p>要讓閘道查得到證據，處方就要把參考的檢驗放在正確欄位：</p>\n<pre class=\"cy plain\" data-raw>{\n  \"resourceType\": \"MedicationRequest\",\n  \"id\": \"MED-PAT001-AMLO\",\n  \"status\": \"active\",\n  \"intent\": \"order\",\n  \"medicationCodeableConcept\": {\n    \"coding\": [ {\n      \"system\": \"http://www.nlm.nih.gov/research/umls/rxnorm\",\n      \"code\": \"17767\" } ],\n    \"text\": \"amlodipine\"\n  },\n  \"subject\": { \"reference\": \"Patient/PAT-SYN-001\" },\n  \"authoredOn\": \"2026-12-30T09:15:00+08:00\",\n  \"supportingInformation\": [\n    { \"reference\": \"Observation/OBS-PAT001-K-1230\" }\n  ]\n}</pre>\n<p class=\"src\">合成資料，只節錄教學需要的欄位。17767 是成分代碼，不含劑量。</p>\n<p>閘道拿到它，至少問五件事：醫囑還有效嗎？藥品代碼查得到嗎？引用的檢驗是同一位病人嗎？那筆檢驗是正式結果嗎？有沒有過期？</p>\n<p>網路逾時會造成重送，所以每次寫入都要帶一個固定鍵值。鍵值與內容都相同，就回覆上次結果；鍵值相同、內容不同，就擋下並留紀錄。處理失敗的資料放進隔離佇列，不卡住後面的急件。</p>"
+        "b": "\n<p><b>送審前</b>查資料夠不夠完整、有沒有引用錯人；<b>放行前</b>把前面的規則整組重查一次，再加上有沒有人簽核（練習專案的這張處方，是 12 條重查，再加 3 條簽核）。重查是因為中間可能隔了幾小時，病人又抽了一次血。如果送審時就要求簽名，草稿永遠送不到能簽名的人手上。</p>\n<p>要讓閘道查得到證據，處方就要把參考的檢驗放在正確欄位：</p>\n<pre class=\"cy plain\" data-raw>{\n  \"resourceType\": \"MedicationRequest\",\n  \"id\": \"MED-PAT001-AMLO\",\n  \"status\": \"active\",\n  \"intent\": \"order\",\n  \"medicationCodeableConcept\": {\n    \"coding\": [ {\n      \"system\": \"http://www.nlm.nih.gov/research/umls/rxnorm\",\n      \"code\": \"17767\" } ],\n    \"text\": \"amlodipine\"\n  },\n  \"subject\": { \"reference\": \"Patient/PAT-SYN-001\" },\n  \"authoredOn\": \"2026-12-30T09:15:00+08:00\",\n  \"supportingInformation\": [\n    { \"reference\": \"Observation/OBS-PAT001-K-1230\" }\n  ]\n}</pre>\n<p class=\"src\">合成資料，只節錄教學需要的欄位。17767 是成分代碼，不含劑量。</p>\n<p>閘道拿到它，至少問五件事：醫囑還有效嗎？藥品代碼查得到嗎？引用的檢驗是同一位病人嗎？那筆檢驗是正式結果嗎？有沒有過期？</p>\n<p>網路逾時會造成重送，所以每次寫入都要帶一個固定鍵值。鍵值與內容都相同，就回覆上次結果；鍵值相同、內容不同，就擋下並留紀錄。檢驗科真的要更正時，要用<b>新的鍵值</b>再送，並註明這是更正。處理失敗的資料放進隔離佇列，不卡住後面的急件；佇列要<b>指定人每天去看</b>，修好再補送，否則就會被忘記。</p>"
       },
       {
         "h": "常見誤解",
@@ -2611,6 +2615,22 @@ window.UNITS = [
         "url": "https://www.w3.org/TR/shacl/"
       },
       {
+        "t": "HL7 v2 結果狀態表 0085（分辨初步、正式、更正）",
+        "url": "https://terminology.hl7.org/7.0.0/CodeSystem-v2-0085.html"
+      },
+      {
+        "t": "HL7 v2 轉 FHIR 對照指引",
+        "url": "https://build.fhir.org/ig/HL7/v2-to-fhir/"
+      },
+      {
+        "t": "IETF：Idempotency-Key 標頭（仍是草案）",
+        "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/"
+      },
+      {
+        "t": "AHRQ PSNet：警示疲勞",
+        "url": "https://psnet.ahrq.gov/primer/alert-fatigue"
+      },
+      {
         "t": "UCUM 單位規格",
         "url": "https://ucum.org/ucum"
       },
@@ -2619,7 +2639,7 @@ window.UNITS = [
       }
     ],
     "next": "資料放行之後，如果檢驗值又更正了，誰該知道？單元 10 沿著依賴關係找出所有受影響的項目。",
-    "read": "閱讀與練習約 20 分鐘"
+    "read": "閱讀與練習約 25 分鐘"
   },
   {
     "no": 10,
@@ -2636,43 +2656,43 @@ window.UNITS = [
     "tags": "數位執行緒、依賴圖、影響分析、溯源、警示疲勞",
     "status": "planned",
     "estDur": "約 15 分鐘",
-    "segWord": "步驟",
+    "segWord": "小節",
     "sections": [
       {
         "t": 0,
         "title": "更正一筆血鉀，漏掉三個人"
       },
       {
-        "t": 95,
+        "t": 110,
         "title": "把依據畫成線"
       },
       {
-        "t": 210,
+        "t": 212,
         "title": "往上找依據，往下找影響"
       },
       {
-        "t": 330,
+        "t": 311,
         "title": "算出整串，不只下一站"
       },
       {
-        "t": 455,
+        "t": 401,
         "title": "為什麼不能繞成一圈"
       },
       {
-        "t": 565,
+        "t": 506,
         "title": "算得出來，不代表都要跳窗"
       },
       {
-        "t": 700,
+        "t": 665,
         "title": "確認真的有人接手"
       },
       {
-        "t": 815,
+        "t": 769,
         "title": "到職後畫第一條線"
       }
     ],
     "formula": "",
-    "code": "處方   依賴 -> 血鉀     // 往上追：根據什麼開的\n血鉀   影響 -> 處方     // 往下找：血鉀改了，誰要重看",
+    "code": "處方的依據欄：血鉀      // 字寫在處方上\n血鉀 -> 處方            // 箭頭從依據出發，指向用到它的單子\n\n順著箭頭走：血鉀改了，誰要重看（影響分析）\n逆著箭頭走：處方根據什麼開的（溯源）",
     "pre": [
       {
         "q": "檢驗科更正了一筆血鉀。除了開單醫師，還有哪些東西可能要重新確認？",
@@ -2698,7 +2718,7 @@ window.UNITS = [
         "zh": "依賴邊",
         "en": "dependency edge",
         "c": "dh:dependsOnDatum",
-        "d": "圖上的一條線，表示這個項目是根據那筆資料做的。沒有畫線，電腦就不知道有關係。"
+        "d": "圖上的一條線，表示這個項目是根據那筆資料做的。依據記在下游的單子上，畫圖時箭頭從依據出發。沒有畫線，電腦就不知道有關係。"
       },
       {
         "zh": "有向無環圖",
@@ -2744,7 +2764,7 @@ window.UNITS = [
       }
     ],
     "practice": {
-      "intro": "教學圖的線如下（左邊影響右邊）：血鉀→高血鉀警示、血鉀→降壓處方、血鉀→轉診單、eGFR→降壓處方、eGFR→轉診單、診斷紀錄→轉診單。",
+      "intro": "教學圖的線如下（左邊影響右邊；第 1 題還沒加交班草稿，所以數字和影片不同）：血鉀→高血鉀警示、血鉀→降壓處方、血鉀→轉診單、eGFR→降壓處方、eGFR→轉診單、診斷紀錄→轉診單。",
       "items": [
         {
           "q": "檢驗科同時更正了血鉀和 eGFR。總共有幾個下游項目要重新確認？（同一個項目只算一次）",
@@ -2776,19 +2796,19 @@ window.UNITS = [
       },
       {
         "h": "核心觀念：更正一筆血鉀之後",
-        "b": "\n<p>陳先生（虛構案例）的血鉀報告是 5.8。醫師參考它續開降壓藥，也附在腎臟科轉診單上；系統另外發了高血鉀警示。隔天檢驗科說：那管血可能溶血，要更正。</p>\n<p>一般系統只會改掉檢驗畫面上的數字。處方、轉診單和警示不會知道。數位執行緒的做法，是在<b>建立當下</b>就把依據記下來：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>改變的資料</th><th>要重新確認的項目</th></tr>\n<tr><td>血鉀</td><td>高血鉀警示、降壓處方、轉診單</td></tr>\n<tr><td>eGFR（估算腎功能）</td><td>降壓處方、轉診單</td></tr>\n<tr><td>診斷紀錄</td><td>轉診單</td></tr></table></div>\n<p>這就像食品回收：先知道哪批原料出問題，再沿著進貨與出貨紀錄，找出每一個用到它的產品。</p>\n<p><b>限制也很清楚</b>：電腦只找得到有畫線的項目。醫師看了血鉀才開藥，卻沒有記下依據，這張處方就不會出現在清單裡。欄位要怎麼填，見<a href=\"#u08\">單元 8</a>。</p>\n<p class=\"src\">合成示範資料，這裡只取和陳先生有關的一小段。原版教材的整張依賴圖有 12 個節點、13 條邊。</p>"
+        "b": "\n<p>陳先生（虛構案例，影片裡叫「病人 A」）的血鉀報告是 5.8。醫師開降壓處方時參考了它，也附在腎臟科轉診單上；系統另外發了高血鉀警示。隔天檢驗科說：那管血可能溶血，要更正。</p>\n<p>一般系統只會改掉檢驗畫面上的數字，處方、轉診單和警示不會跟著變。開單醫師接到電話了，但正在配藥的<b>藥師</b>、已送出轉診單的<b>轉診中心</b>、準備照草稿交班的<b>病房護理師</b>都不知道。數位執行緒的做法，是在<b>建立當下</b>就把依據記下來：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>改變的資料</th><th>要重新確認的項目</th></tr>\n<tr><td>血鉀</td><td>高血鉀警示、降壓處方、轉診單</td></tr>\n<tr><td>eGFR（估算腎功能）</td><td>降壓處方、轉診單</td></tr>\n<tr><td>診斷紀錄</td><td>轉診單</td></tr></table></div>\n<p>這就像食品回收：先知道哪批原料出問題，再沿著進貨與出貨紀錄，找出每一個用到它的產品。</p>\n<p><b>限制也很清楚</b>：電腦只找得到有畫線的項目。醫師看了血鉀才開藥，卻沒有記下依據，這張處方就不會出現在清單裡。欄位要怎麼填，見<a href=\"#u08\">單元 8</a>。</p>\n<p class=\"src\">合成示範資料，這裡只取和陳先生有關的一小段。原版教材的整張依賴圖有 12 個節點、13 條邊。</p>"
       },
       {
-        "h": "箭頭有兩個方向，最容易寫反",
-        "b": "\n<p>資料裡記的是「處方依賴血鉀」，箭頭從下游指向上游。要算影響時，得把箭頭<b>反過來</b>，變成「血鉀影響處方」。</p>\n<pre class=\"cy plain\" data-raw>import networkx as nx\n\n# 資料裡記的方向：(下游, 上游)\ndepends_on = [\n    (\"警示\", \"血鉀\"), (\"處方\", \"血鉀\"), (\"轉診單\", \"血鉀\"),\n    (\"處方\", \"eGFR\"), (\"轉診單\", \"eGFR\"), (\"轉診單\", \"診斷紀錄\"),\n]\n\ng = nx.DiGraph()\nfor down, up in depends_on:\n    g.add_edge(up, down)          # 反過來：上游 -> 下游\n\nprint(sorted(nx.descendants(g, \"血鉀\")))    # 影響：往下游走到底\nprint(sorted(nx.ancestors(g, \"轉診單\")))    # 溯源：往上游走到底\nprint(nx.is_directed_acyclic_graph(g))      # 有沒有繞成一圈</pre>\n<p>執行結果：血鉀影響 3 項；轉診單的依據也是 3 項；沒有繞圈。</p>\n<p><b>為什麼不能繞圈？</b>AI 草稿引用病程紀錄，病程紀錄又是從同一份 AI 草稿貼過來的，兩份就互相當證據，看起來都有來源，其實沒有任何一份連到真正的檢驗。偵測到繞圈就要擋下。AI 文書的引用檢查見<a href=\"#u14\">單元 14</a>。</p>"
+        "h": "箭頭從依據出發，最容易畫反",
+        "b": "\n<p>「依據：血鉀」這幾個字寫在處方上，但箭頭要畫的是誰影響誰，所以<b>從血鉀指向處方</b>。方向定好就不再改：順著走找影響，逆著走找依據。如果畫反了，程式不會報錯，只會給你一張空清單，看起來就像沒有人受影響。</p>\n<pre class=\"cy plain\" data-raw>import networkx as nx\n\n# 欄位寫在單子上：(單子, 它的依據)\nbased_on = [\n    (\"警示\", \"血鉀\"), (\"處方\", \"血鉀\"), (\"轉診單\", \"血鉀\"),\n    (\"處方\", \"eGFR\"), (\"轉診單\", \"eGFR\"), (\"轉診單\", \"診斷紀錄\"),\n]\n\ng = nx.DiGraph()\nfor order, basis in based_on:\n    g.add_edge(basis, order)      # 箭頭：依據 -> 用到它的單子\n\nprint(sorted(nx.descendants(g, \"血鉀\")))    # 影響：往下游走到底\nprint(sorted(nx.ancestors(g, \"轉診單\")))    # 溯源：往上游走到底\nprint(nx.is_directed_acyclic_graph(g))      # 有沒有繞成一圈</pre>\n<p>執行結果：血鉀影響 3 項；轉診單的依據也是 3 項；沒有繞圈。</p>\n<p><b>為什麼不能繞圈？</b>AI 草稿引用病程紀錄，病程紀錄又是從同一份 AI 草稿貼過來的，兩份就互相當證據，看起來都有來源，其實沒有任何一份連到真正的檢驗。偵測到繞圈就要擋下。AI 文書的引用檢查見<a href=\"#u14\">單元 14</a>。</p>"
       },
       {
         "h": "算得出來，不代表都要跳窗",
-        "b": "\n<p>影響清單是給系統用的，不是每一項都要打斷醫師。可以先分四級，另外把「轉人工」獨立出來，因為它不能等人剛好打開病歷：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>級別</th><th>怎麼呈現</th><th>例子</th></tr>\n<tr><td>0 只記錄</td><td>不提醒，查得到就好</td><td>血鉀 4.2，正常，一般關聯</td></tr>\n<tr><td>1 放待辦</td><td>當班處理，不中斷看診</td><td>轉診單附件不是最新版</td></tr>\n<tr><td>2 開啟時提示</td><td>打開這位病人才出現</td><td>eGFR 比上次低，下次看診請留意（示範）</td></tr>\n<tr><td>轉人工</td><td>指定職類的待辦，要在時限內處理，逾時往上通知</td><td>血鉀 5.8（教學示範門檻 5.5）</td></tr>\n<tr><td>3 擋住動作</td><td>處理完才能送出</td><td>血鉀沒有單位，卻要拿來放行處方</td></tr></table></div>\n<p>再加兩個規則：<b>同一件事只提醒一次</b>，用「病人＋檢驗＋角色＋規則」去重；<b>只送給有權責的人</b>，單位格式錯誤送資訊室，不要叫急診醫師按確認。</p>\n<p class=\"src\">分級與例子是本書的教學示範，門檻與角色由院內訂定。</p>"
+        "b": "\n<p>影響清單是給系統用的，不是每一項都要打斷醫師。可以先分四級，另外把「轉人工」獨立出來，因為它不能等人剛好打開病歷：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>級別</th><th>怎麼呈現</th><th>例子</th></tr>\n<tr><td>0 只記錄</td><td>不提醒，查得到就好</td><td>血鉀 4.2，正常，一般關聯</td></tr>\n<tr><td>1 放待辦</td><td>當班處理，不中斷看診</td><td>轉診單附件不是最新版</td></tr>\n<tr><td>2 開啟時提示</td><td>打開這位病人才出現</td><td>eGFR 比上次低，下次看診請留意（示範）</td></tr>\n<tr><td>轉人工</td><td>指定職類的待辦，要在時限內處理，逾時往上通知</td><td>血鉀 5.8（教學示範門檻 5.5）</td></tr>\n<tr><td>3 擋住動作</td><td>處理完才能送出</td><td>血鉀沒有單位，卻要拿來放行處方</td></tr></table></div>\n<p>再加兩個規則：<b>同一件事只提醒一次</b>，用「病人＋檢驗＋角色＋規則」去重；<b>只送給有權責的人</b>，單位格式錯誤送資訊室，不要叫急診醫師按確認。</p>\n<p><b>例外</b>：如果轉診單附的數字是被更正、不再採用，而且單子已經送出，對方醫院可能正在看，就不能只放待辦，要轉人工。</p>\n<p class=\"src\">分級與例子是本書的教學示範，門檻與角色由院內訂定。</p>"
       },
       {
         "h": "常見誤解",
-        "b": "<ul>\n<li><b>「有下游就代表有人接手。」</b>只要有任何項目參考它，查詢就會顯示有下游。要另外查通知或覆核紀錄，而且要在時限內。</li>\n<li><b>「一次查詢就會走到底。」</b>很多查詢只找直接相連的一步。中間隔一層的交班草稿就會漏掉，要明確寫成走完整串。</li>\n<li><b>「排好順序，就不會有先後錯亂。」</b>拓撲排序只保證單次重算時上游先算完。多個系統同時送資料，仍要靠版本、時間與重送控制，見<a href=\"#u09\">單元 9</a>。</li>\n<li><b>「更正就是把舊數字蓋掉。」</b>舊的那筆要留著並標明狀態。否則沒有人能說明，當時為什麼那樣開藥。</li>\n</ul>"
+        "b": "<ul>\n<li><b>「有下游就代表有人接手。」</b>只要有任何項目參考它，查詢就會顯示有下游。要另外查通知或覆核紀錄，而且要在時限內。查到的狀態有三種：<b>有人接手</b>（寫了誰、何時、做了什麼）、<b>通知了但沒人回應</b>（逾時往上通知）、<b>查不到紀錄</b>（可能口頭講過沒記下來，先去問，不要直接下結論）。</li>\n<li><b>「一次查詢就會走到底。」</b>很多查詢只找直接相連的一步。中間隔一層的交班草稿就會漏掉，要明確寫成走完整串。</li>\n<li><b>「排好順序，就不會有先後錯亂。」</b>拓撲排序只保證單次重算時上游先算完。多個系統同時送資料，仍要靠版本、時間與重送控制，見<a href=\"#u09\">單元 9</a>。</li>\n<li><b>「更正就是把舊數字蓋掉。」</b>舊的那筆要留著並標明狀態。否則沒有人能說明，當時為什麼那樣開藥。</li>\n</ul>"
       },
       {
         "h": "到職後怎麼用",
@@ -2801,15 +2821,15 @@ window.UNITS = [
     ],
     "quiz": [
       {
-        "q": "資料裡寫「處方 依賴 血鉀」。要找出血鉀更正後受影響的項目，應該怎麼走？",
+        "q": "處方上寫著「依據：血鉀」。要找出血鉀更正後受影響的項目，應該怎麼走？",
         "o": [
-          "反轉箭頭，從血鉀走到最下游",
-          "照原方向，從處方一路走到血鉀為止",
+          "從血鉀出發，順著箭頭走到最下游",
+          "從處方出發，逆著箭頭走到血鉀為止",
           "只看和血鉀同一天建立的項目",
           "列出這位病人的全部資料"
         ],
         "a": 0,
-        "w": "依賴的箭頭指向上游。算影響要反轉方向，再走完整串，才不會漏掉間接的項目。"
+        "w": "箭頭從依據出發，指向用到它的單子。算影響要從血鉀往下游走完整串，才不會漏掉間接的項目；從處方走回血鉀是溯源。"
       },
       {
         "q": "稽核查詢顯示，一筆異常血鉀「有一個下游：降壓處方」。可以得到什麼結論？",
@@ -2855,6 +2875,14 @@ window.UNITS = [
         "url": "https://hl7.org/fhir/R4/servicerequest.html"
       },
       {
+        "t": "FHIR R4 Task（可用來存待辦與接手狀態）",
+        "url": "https://hl7.org/fhir/R4/task.html"
+      },
+      {
+        "t": "SPARQL 1.1 查詢語言（走完整串的寫法）",
+        "url": "https://www.w3.org/TR/sparql11-query/"
+      },
+      {
         "t": "TW Core IG 1.0.0",
         "url": "https://twcore.mohw.gov.tw/ig/twcore/"
       },
@@ -2892,31 +2920,31 @@ window.UNITS = [
         "title": "最便宜的方案，為什麼不能選"
       },
       {
-        "t": 90,
+        "t": 94,
         "title": "步驟一：先過硬門檻"
       },
       {
-        "t": 200,
+        "t": 205,
         "title": "步驟二：換到同一把尺"
       },
       {
-        "t": 330,
+        "t": 328,
         "title": "步驟三：權重與總分"
       },
       {
-        "t": 460,
+        "t": 435,
         "title": "步驟四：找翻盤點"
       },
       {
-        "t": 590,
+        "t": 597,
         "title": "分數本身靠得住嗎"
       },
       {
-        "t": 710,
+        "t": 716,
         "title": "前沿不等於推薦"
       },
       {
-        "t": 815,
+        "t": 792,
         "title": "帶進會議室的一頁紙"
       }
     ],
@@ -3038,7 +3066,7 @@ window.UNITS = [
       },
       {
         "h": "尺要先訂好，前沿不是推薦",
-        "b": "\n<p>本單元用的尺，和工作台範例相同（都是示範值）：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>項目</th><th>最差（算 0）</th><th>最好（算 1）</th></tr>\n<tr><td>三年成本</td><td>2200 萬元</td><td>250 萬元</td></tr>\n<tr><td>文書減少</td><td>5%</td><td>45%</td></tr>\n<tr><td>互通</td><td>15 分</td><td>100 分</td></tr>\n<tr><td>病安</td><td>20 分</td><td>100 分</td></tr>\n<tr><td>法遵</td><td>30 分</td><td>100 分</td></tr></table></div>\n<p>例如 H3 的互通是 94 分，換算成 (94 − 15) ÷ (100 − 15) ≈ 0.929。</p>\n<p><b>尺規要固定。</b>有些試算表直接拿候選方案的最高與最低當尺。這樣只要多一個很差的湊數方案，整把尺就變了，原本的排名也可能跟著變。先訂好合理範圍，例如成本 250 到 2200 萬元，誰來都用同一把。</p>\n<p><b>權重不是口號。</b>它問的是：「這一項從尺的最差走到最好，對我們值多少？」大家都說法遵重要，但法遵已經先當門檻，加權時可以只給 0.14。</p>\n<p><b>前沿不是推薦。</b>四個方案都沒有被別人全面壓過，所以都在柏拉圖前沿上，連兩項不及格的 H2 也在。前沿只能刪掉明顯較差的，不能替你做決定。</p>\n<p class=\"src\">先列需求、再比較可行方案的決策流程，概念改寫自 SERC《Handbook on Digital Engineering with Ontologies》v2.0。</p>"
+        "b": "\n<p>本單元用的尺，和工作台範例相同（都是示範值）：</p>\n<div class=\"nt-x\"><table class=\"nt\"><tr><th>項目</th><th>最差（算 0）</th><th>最好（算 1）</th></tr>\n<tr><td>三年成本</td><td>2200 萬元</td><td>250 萬元</td></tr>\n<tr><td>文書減少</td><td>5%</td><td>45%</td></tr>\n<tr><td>互通</td><td>15 分</td><td>100 分</td></tr>\n<tr><td>病安</td><td>20 分</td><td>100 分</td></tr>\n<tr><td>法遵</td><td>30 分</td><td>100 分</td></tr></table></div>\n<p>例如 H3 的互通是 94 分，換算成 (94 − 15) ÷ (100 − 15) ≈ 0.929。</p>\n<p><b>尺規要固定。</b>有些試算表直接拿候選方案的最高與最低當尺。這樣只要多一個很差的湊數方案，整把尺就變了，原本的排名也可能跟著變。先訂好合理範圍，例如成本 250 到 2200 萬元，誰來都用同一把。真的要換尺時，權重也要重新訂，因為同樣的 0.22 換了一把尺，意思就不同了。</p>\n<p><b>權重不是口號。</b>它問的是：「這一項從尺的最差走到最好，對我們值多少？」大家都說法遵重要，但法遵已經先當門檻，加權時可以只給 0.14。</p>\n<p><b>前沿不是推薦。</b>四個方案都沒有被別人全面壓過，所以都在柏拉圖前沿上，連兩項不及格的 H2 也在。前沿只能刪掉明顯較差的，不能替你做決定。</p>\n<p class=\"src\">先列需求、再比較可行方案的決策流程，概念改寫自 SERC《Handbook on Digital Engineering with Ontologies》v2.0。</p>"
       },
       {
         "h": "常見誤解",
@@ -3133,31 +3161,31 @@ window.UNITS = [
         "title": "一張轉診單，四種出錯方式"
       },
       {
-        "t": 90,
+        "t": 102,
         "title": "第 1 層：東西齊不齊、找不找得到"
       },
       {
-        "t": 190,
+        "t": 184,
         "title": "第 2 層：有沒有把兩種東西混成一種"
       },
       {
-        "t": 300,
+        "t": 284,
         "title": "第 3 層：欄位、代碼與單位"
       },
       {
-        "t": 420,
+        "t": 393,
         "title": "第 4 層：把幾筆資料放在一起看"
       },
       {
-        "t": 550,
+        "t": 515,
         "title": "送審前與放行前，為什麼要分兩次"
       },
       {
-        "t": 680,
+        "t": 637,
         "title": "通過、擋下、轉人工"
       },
       {
-        "t": 790,
+        "t": 734,
         "title": "檢查抓不到的事，要寫出來"
       }
     ],
@@ -3277,15 +3305,15 @@ window.UNITS = [
       },
       {
         "h": "核心觀念：一張轉診單要過四關",
-        "b": "<p>情境：週一上午，陳先生（虛構案例，長期透析）要轉到另一家醫院。系統準備送出一張轉診單和一張處方，兩者都附上血鉀當佐證。下面四種錯，各由不同的一層抓到。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>層</th><th>問的問題</th><th>這張轉診單可能的錯</th></tr></thead><tbody>\n<tr><td>1 結構</td><td>東西齊不齊、指到的資料找不找得到</td><td>轉診單說「請見這筆檢驗」，但資料包裡沒有那筆</td></tr>\n<tr><td>2 本體</td><td>有沒有把兩種不同的東西當成一種</td><td>同一個節點又是「疾病」又是「診斷紀錄」</td></tr>\n<tr><td>3 欄位</td><td>必填、代碼、單位對不對</td><td>血鉀單位寫成 <code>mg/dL</code></td></tr>\n<tr><td>4 跨資料</td><td>幾筆放在一起合不合理</td><td>附上的血鉀其實是另一位病人的</td></tr>\n</tbody></table></div>\n<p>為什麼不能只做一層？因為那筆別人的血鉀，單位、代碼、數值全部正確，第 3 層看不出問題。要同時看「處方是誰的」和「檢驗是誰的」才知道拿錯了。</p>\n<p>第 2 層需要的分類，在 <a href=\"#u05\">單元 5</a>；為什麼漏填要靠 SHACL 而不是推理器，在 <a href=\"#u03\">單元 3</a>。</p>"
+        "b": "<p>情境：週一上午，陳先生（虛構案例，長期透析；影片裡叫「病人 A」）要轉到另一家醫院。系統準備送出一張轉診單和一張處方，兩者都附上血鉀當佐證。下面四種錯，各由不同的一層抓到。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>層</th><th>問的問題</th><th>這張轉診單可能的錯</th></tr></thead><tbody>\n<tr><td>1 結構</td><td>東西齊不齊、指到的資料找不找得到</td><td>轉診單說「請見這筆檢驗」，但資料包裡沒有那筆</td></tr>\n<tr><td>2 本體</td><td>有沒有把兩種不同的東西當成一種</td><td>同一個節點又是「疾病」又是「診斷紀錄」</td></tr>\n<tr><td>3 欄位</td><td>必填、代碼、單位對不對</td><td>血鉀單位寫成 <code>mg/dL</code></td></tr>\n<tr><td>4 跨資料</td><td>幾筆放在一起合不合理</td><td>附上的血鉀其實是另一位病人的</td></tr>\n</tbody></table></div>\n<p>口訣是十二個字：<b>找得到、分得清、填得對、對得上。</b></p>\n<p>為什麼不能只做一層？因為那筆別人的血鉀，單位、代碼、數值全部正確，第 3 層看不出問題。要同時看「處方是誰的」和「檢驗是誰的」才知道拿錯了。反過來，單位寫錯時第 3、4 層會一起亮；轉診單沒寫診斷碼，就只有第 3 層亮。少一層，就多一個洞。</p>\n<p>第 2 層需要的分類，在 <a href=\"#u05\">單元 5</a>；為什麼漏填要靠 SHACL 而不是推理器，在 <a href=\"#u03\">單元 3</a>。</p>"
       },
       {
         "h": "兩組規則：送審前、放行前",
-        "b": "<p>先講結論：<b>簽名只在放行前檢查。</b>如果送審前就要求簽名，還沒簽的草稿會被擋在門外，沒有人看得到，也就沒有人能簽。這種死結最後常變成「先填已簽再說」。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>什麼時候跑</th><th>規則</th><th>檢查內容</th></tr></thead><tbody>\n<tr><td rowspan=\"6\"><b>送審前</b></td><td>SSVL-00、SSVL-L2</td><td>結構與參照；本體一致性（輕量檢查，不是完整推理）</td></tr>\n<tr><td>SSVL-01、05</td><td>檢驗值、生命徵象：病人、代碼、數值、時間、單位</td></tr>\n<tr><td>SSVL-02、03、04</td><td>處方、轉診單、AI 草稿的必要資料與狀態</td></tr>\n<tr><td>SSVL-06、07</td><td>引用的資料是同一位病人、狀態有效、沒有過期</td></tr>\n<tr><td>SSVL-08、09、10</td><td>腎功能用藥、血鉀、透析狀態與編碼（都是教學示範規則）</td></tr>\n<tr><td>SSVL-11、12</td><td>AI 逐句主張與引用相符；依賴關係沒有繞成一圈</td></tr>\n<tr><td rowspan=\"2\"><b>放行前</b><br>上面全部重跑，再加</td><td>SSVL-20、21、22</td><td>處方已簽核、轉診單已簽核、AI 草稿已由醫事人員確認</td></tr>\n<tr><td>SSVL-23</td><td>簽核紀錄本身有效：誰簽、何時簽、簽完有沒有再改</td></tr>\n</tbody></table></div>\n<p>結果有三種。<b>擋下</b>是現在不能往下送，原因有兩種：資料有問題，要修；或資料正確，但碰到規則訂的停止條件，要先處理病人，不是退回去改資料。<b>轉人工</b>是資料沒問題，要由人判斷；<b>通過</b>是沒有違反規則。例如血鉀 5.8 mmol/L 資料完整，但超過教學示範門檻 5.5，結果是轉人工，不是擋下。練習專案另有一條更高的教學示範門檻：6.5 以上直接擋下，訊息是「先處理高血鉀」。</p>\n<p><b>攔的是動作，不是報告。</b>停下來的是這張處方或轉診單；血鉀 5.8 的檢驗報告照原路徑立刻給臨床看，院內的危急值通報也照常走。</p>\n<p class=\"src\">規則編號依練習專案 kit_v2，撰寫日 2026-12-30；專案更新時以它的說明檔為準。</p>"
+        "b": "<p>先講結論：<b>簽名只在放行前檢查。</b>如果送審前就要求簽名，還沒簽的草稿會被擋在門外，沒有人看得到，也就沒有人能簽。這種死結最後常變成「先填已簽再說」。</p>\n<p>新規則放哪一邊，問自己一句：<b>人在審閱時，需不需要先看到這一項？</b>需要就放送審前。「檢驗沒有過期」也放送審前，醫師才不會看著舊數字判斷；放行前會重跑，單子擱太久還會再抓到。簽完名又被改過的單子，只有放行前抓得到。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>什麼時候跑</th><th>規則</th><th>檢查內容</th></tr></thead><tbody>\n<tr><td rowspan=\"6\"><b>送審前</b></td><td>SSVL-00、SSVL-L2</td><td>結構與參照；本體一致性（輕量檢查，不是完整推理）</td></tr>\n<tr><td>SSVL-01、05</td><td>檢驗值、生命徵象：病人、代碼、數值、時間、單位</td></tr>\n<tr><td>SSVL-02、03、04</td><td>處方、轉診單、AI 草稿的必要資料與狀態</td></tr>\n<tr><td>SSVL-06、07</td><td>引用的資料是同一位病人、狀態有效、沒有過期</td></tr>\n<tr><td>SSVL-08、09、10</td><td>腎功能用藥、血鉀、透析狀態與編碼（都是教學示範規則）</td></tr>\n<tr><td>SSVL-11、12</td><td>AI 逐句主張與引用相符；依賴關係沒有繞成一圈</td></tr>\n<tr><td rowspan=\"2\"><b>放行前</b><br>上面全部重跑，再加</td><td>SSVL-20、21、22</td><td>處方已簽核、轉診單已簽核、AI 草稿已由醫事人員確認</td></tr>\n<tr><td>SSVL-23</td><td>簽核紀錄本身有效：誰簽、何時簽、簽完有沒有再改</td></tr>\n</tbody></table></div>\n<p>結果有三種。<b>擋下</b>是現在不能往下送，原因有兩種：資料有問題，要修；或資料正確，但碰到規則訂的停止條件，要先處理病人，不是退回去改資料。<b>轉人工</b>是資料沒問題，要由人判斷；<b>通過</b>是沒有違反規則。例如血鉀 5.8 mmol/L 資料完整，但超過教學示範門檻 5.5，結果是轉人工，不是擋下。練習專案另有一條更高的教學示範門檻：6.5 以上直接擋下，訊息是「先處理高血鉀」。</p>\n<p><b>攔的是動作，不是報告。</b>停下來的是這張處方或轉診單；血鉀 5.8 的檢驗報告照原路徑立刻給臨床看，院內的危急值通報也照常走。</p>\n<p class=\"src\">規則編號依練習專案 kit_v2，撰寫日 2026-12-30；專案更新時以它的說明檔為準。</p>"
       },
       {
         "h": "誠實清單：全部通過，仍然會漏掉的錯",
-        "b": "<p>練習專案把下面 10 種情況寫成測試，確認<b>目前擋不住</b>：</p>\n<ul>\n<li>句子是否定語氣（「沒有腦中風」），但附的代碼和數值都對得上。</li>\n<li>AI 草稿全文多寫了一句，卻沒有列進要檢查的主張清單。</li>\n<li>句子附了正確代碼，文字寫的卻是另一種病。</li>\n<li>送來的資料只有 AI 草稿，而草稿漏寫了很高的血鉀。</li>\n<li>簽章是假的。程式只看有沒有簽，沒有驗證憑證。</li>\n<li>劑量或次數開錯。</li>\n<li>兩種藥會互相影響。</li>\n<li>AI 寫的草稿沒有標示是 AI 寫的。</li>\n<li>單位對、範圍也合理，但數值抄錯。</li>\n<li>舊資料整包重送，時間戳也是舊的（改用現在時間當基準可以避免）。</li>\n</ul>\n<p>還有些事程式無從知道：藥品表或門檻本身訂錯、檢體貼錯病人、資料包裡沒附過敏史。這些要靠流程和人，不能靠多寫一條規則。</p>\n<p>官方 FHIR 驗證器也不能取代這些規則。它管格式；引用別人的檢驗、處方已取消、檢驗過期，格式都完全正確。兩種工具要一起用。</p>"
+        "b": "<p><b>先看成績</b>：練習專案故意做壞的 15 份樣本，放行前擋下 14 份，漏掉的是性別代碼寫錯，要靠官方格式驗證器抓。應該通過的 3 份都沒有被誤擋，但只測了 3 份，不能說誤擋率是零。</p>\n<p>練習專案把下面 10 種情況寫成測試，確認<b>目前擋不住</b>：</p>\n<ul>\n<li>句子是否定語氣（「沒有腦中風」），但附的代碼和數值都對得上。</li>\n<li>AI 草稿全文多寫了一句，卻沒有列進要檢查的主張清單。</li>\n<li>句子附了正確代碼，文字寫的卻是另一種病。</li>\n<li>送來的資料只有 AI 草稿，而草稿漏寫了很高的血鉀。</li>\n<li>簽章是假的。程式只看有沒有簽，沒有驗證憑證。</li>\n<li>劑量或次數開錯。</li>\n<li>兩種藥會互相影響。</li>\n<li>AI 寫的草稿沒有標示是 AI 寫的。</li>\n<li>單位對、範圍也合理，但數值抄錯。</li>\n<li>舊資料整包重送，時間戳也是舊的（改用現在時間當基準可以避免）。</li>\n</ul>\n<p>還有些事程式無從知道：藥品表或門檻本身訂錯、檢體貼錯病人、資料包裡沒附過敏史。這些要靠流程和人，不能靠多寫一條規則。</p>\n<p>官方 FHIR 驗證器也不能取代這些規則。它管格式；引用別人的檢驗、處方已取消、檢驗過期，格式都完全正確。兩種工具要一起用。</p>"
       },
       {
         "h": "常見誤解",
@@ -3364,6 +3392,10 @@ window.UNITS = [
         "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
       },
       {
+        "t": "AHRQ PSNet：警示疲勞",
+        "url": "https://psnet.ahrq.gov/primer/alert-fatigue"
+      },
+      {
         "t": "概念參考：SERC《Digital Engineering with Ontologies 2.0》的語意驗證層；本單元以自己的話改寫"
       }
     ],
@@ -3392,31 +3424,31 @@ window.UNITS = [
         "title": "第一個月很準，第三個月沒人看"
       },
       {
-        "t": 90,
+        "t": 79,
         "title": "棋盤和急診室，差在哪裡"
       },
       {
-        "t": 200,
+        "t": 146,
         "title": "四個問題，決定要不要用 AI"
       },
       {
-        "t": 320,
+        "t": 269,
         "title": "失準的三種原因"
       },
       {
-        "t": 440,
+        "t": 421,
         "title": "人會因為模型而改變行為"
       },
       {
-        "t": 560,
+        "t": 554,
         "title": "每個月看哪幾個數字"
       },
       {
-        "t": 690,
+        "t": 651,
         "title": "什麼時候停、停了怎麼辦"
       },
       {
-        "t": 800,
+        "t": 795,
         "title": "數位分身能做到哪裡"
       }
     ],
@@ -3517,7 +3549,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念：預警模型的三個月",
-        "b": "<p>情境：急診試用一個敗血症預警模型。下面是合成數字。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>指標</th><th>第 1 個月</th><th>第 3 個月</th></tr></thead><tbody>\n<tr><td>分數分布的變化（PSI，和第 1 個月比）</td><td>0</td><td>0.22</td></tr>\n<tr><td>提醒被覆寫的比例</td><td>28%</td><td>61%</td></tr>\n<tr><td>看提醒的時間（中位數）</td><td>8.4 秒</td><td>1.1 秒</td></tr>\n<tr><td>響了真的有病（PPV）</td><td>46%</td><td>29%</td></tr>\n</tbody></table></div>\n<p>模型沒有改。可能發生的事是：誤響太多，大家養成一跳出來就關掉的習慣；真正重要的那次，也在一秒內被關掉。</p>\n<p>失準的原因要分清楚，因為處理方式不同：</p>\n<ul>\n<li><b>資料變了（資料飄移）：</b>換了檢驗儀器、病人年齡層改變。先查資料來源，再考慮重新校準。</li>\n<li><b>意義變了（概念飄移）：</b>治療或診斷標準更新。要重新驗證，甚至重新訓練。</li>\n<li><b>人的行為變了（教材稱為模型誘導逃逸）：</b>大家學會避開它或照單全收。重新訓練通常沒用，要改流程、改提醒方式。</li>\n</ul>\n<p>第三種最容易被忽略。颱風不會看了預報就轉彎，人會。急診等候時間一公布，病人就改去顯示較短的那家，預測馬上不準。</p>"
+        "b": "<p>情境：急診試用一個病情惡化預警模型。下面是合成數字。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>指標</th><th>第 1 個月</th><th>第 3 個月</th></tr></thead><tbody>\n<tr><td>分數分布的變化（PSI，和第 1 個月比）</td><td>0</td><td>0.22</td></tr>\n<tr><td>提醒被覆寫的比例</td><td>28%</td><td>61%</td></tr>\n<tr><td>看提醒的時間（中位數）</td><td>8.4 秒</td><td>1.1 秒</td></tr>\n<tr><td>響了真的有病（PPV）</td><td>46%</td><td>29%</td></tr>\n</tbody></table></div>\n<p>模型沒有改。可能發生的事是：誤響太多，大家養成一跳出來就關掉的習慣；真正重要的那次，也在一秒內被關掉。</p>\n<p>失準的原因要分清楚，因為處理方式不同：</p>\n<ul>\n<li><b>資料變了（資料飄移）：</b>換了檢驗儀器、病人年齡層改變。先查資料來源，再考慮重新校準。</li>\n<li><b>意義變了（概念飄移）：</b>治療或診斷標準更新。要重新驗證，甚至重新訓練。</li>\n<li><b>人的行為變了（教材稱為模型誘導逃逸）：</b>分兩種。看了提醒就<b>提早處理</b>，壞事沒發生，模型看起來就像誤響；<b>一跳就關</b>，模型沒有更不準，只是響了也沒用。重新訓練不一定有用，要先改流程、改提醒方式。</li>\n</ul>\n<p><b>做個對照就看得出來</b>（合成資料）：什麼都不換，三個月的 PPV 都在 45% 上下；只換儀器，PPV 掉到 29%，PSI 是 0.22；只換處置方式，PPV 一樣掉到 29%，PSI 卻是 0。所以只看 PPV 猜不出原因，PSI 正常也不代表沒事。</p>\n<p>按掉提醒不一定錯，有些狀況現場早就知道了。可是只看一秒，誰也分不出是哪一種，所以要去現場問，不要直接怪使用者。</p>\n<p>第三種最容易被忽略。颱風不會看了預報就轉彎，人會。急診等候時間一公布，病人就改去顯示較短的那家，預測馬上不準。</p>"
       },
       {
         "h": "兩個數字怎麼算：PPV 與 PSI",
@@ -3525,7 +3557,7 @@ window.UNITS = [
       },
       {
         "h": "先問四題，再決定要不要用 AI",
-        "b": "<ol>\n<li><b>邊界清楚嗎？</b>輸入輸出固定，像透析排程；還是什麼都可能發生，像急救現場。</li>\n<li><b>規律穩定嗎？</b>去年的資料能不能代表明年。</li>\n<li><b>錯了多嚴重？</b>重印一張單子，還是延誤治療。</li>\n<li><b>真的有人有時間核對嗎？</b>「由醫師確認」要寫得出誰、在哪個畫面、花多久。</li>\n</ol>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>題目</th><th>建議做法</th><th>原因</th></tr></thead><tbody>\n<tr><td>檢驗缺單位</td><td>寫固定規則，不用 AI</td><td>規則說得清楚，每次結果都一樣（<a href=\"#u12\">單元 12</a>）</td></tr>\n<tr><td>交班草稿</td><td>AI 起草，人核對後簽核</td><td>文字量大，但每句可以回頭查（<a href=\"#u14\">單元 14</a>）</td></tr>\n<tr><td>敗血症預警</td><td>先在背景試跑，並先釐清是否屬於醫療器材</td><td>錯了很嚴重，又容易讓人麻痺（<a href=\"#u15\">單元 15</a>）</td></tr>\n<tr><td>全自動開處方</td><td>不做</td><td>後果嚴重，也沒有人在中間核對</td></tr>\n</tbody></table></div>\n<p>數位分身也用同一把尺。設備保養、透析床排程的邊界清楚，可以做；「整個人的數位分身」邊界說不清，先不要寫進計畫書。</p>"
+        "b": "<ol>\n<li><b>邊界清楚嗎？</b>輸入輸出固定，像透析排程；還是什麼都可能發生，像急救現場。</li>\n<li><b>規律穩定嗎？</b>去年的資料能不能代表明年。</li>\n<li><b>錯了多嚴重？</b>重印一張單子，還是延誤治療。</li>\n<li><b>真的有人有時間核對嗎？</b>「由醫師確認」要寫得出誰、在哪個畫面、花多久。</li>\n</ol>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>題目</th><th>建議做法</th><th>原因</th></tr></thead><tbody>\n<tr><td>檢驗缺單位</td><td>寫固定規則，不用 AI</td><td>規則說得清楚，每次結果都一樣（<a href=\"#u12\">單元 12</a>）</td></tr>\n<tr><td>交班草稿</td><td>AI 起草，人核對後簽核</td><td>文字量大，但每句可以回頭查（<a href=\"#u14\">單元 14</a>）</td></tr>\n<tr><td>病情惡化預警</td><td>先在背景試跑，並先釐清是否屬於醫療器材</td><td>錯了很嚴重，又容易讓人麻痺（<a href=\"#u15\">單元 15</a>）</td></tr>\n<tr><td>全自動開處方</td><td>不做</td><td>後果嚴重，也沒有人在中間核對</td></tr>\n</tbody></table></div>\n<p>數位分身也用同一把尺。設備保養、透析床排程的邊界清楚，可以做；「整個人的數位分身」邊界說不清，先不要寫進計畫書。</p>"
       },
       {
         "h": "每個月看什麼，什麼時候停",
@@ -3533,7 +3565,7 @@ window.UNITS = [
       },
       {
         "h": "常見誤解",
-        "b": "<ul>\n<li><b>「資料越多，模型就會越準。」</b>病歷沒寫的推理、罕見的共病組合，多收十倍同樣的資料也補不回來。</li>\n<li><b>「不準就重新訓練。」</b>原因是人的行為時，重訓只會學到已經走樣的資料。</li>\n<li><b>「PSI 正常就是準。」</b>PSI 只比較分布。分布沒變，答案也可能錯得更多。</li>\n<li><b>「有人最後按確認，就算有人把關。」</b>一秒按掉不算。要看停留時間和修改比例。</li>\n<li><b>「DECIDE-AI 規定了停用門檻。」</b>它是早期臨床評估的報告準則，告訴你論文該交代什麼，沒有規定秒數或比例。</li>\n</ul>"
+        "b": "<ul>\n<li><b>「資料越多，模型就會越準。」</b>病歷沒寫的推理、罕見的共病組合，多收十倍同樣的資料也補不回來。</li>\n<li><b>「不準就重新訓練。」</b>原因是人的行為時，重訓不一定有用：一跳就關的習慣還在，資料裡也可能混著提早處理過的結果。</li>\n<li><b>「模型放久了自然會變鈍。」</b>模型自己不會變，變的是它身邊的資料、處置方式和使用的人。</li>\n<li><b>「PSI 正常就是準。」</b>PSI 只比較分布。分布沒變，答案也可能錯得更多。</li>\n<li><b>「有人最後按確認，就算有人把關。」</b>一秒按掉不算。要看停留時間和修改比例。</li>\n<li><b>「DECIDE-AI 規定了停用門檻。」</b>它是早期臨床評估的報告準則，告訴你論文該交代什麼，沒有規定秒數或比例。</li>\n</ul>"
       },
       {
         "h": "到職後怎麼用",
@@ -3592,6 +3624,18 @@ window.UNITS = [
     ],
     "refs": [
       {
+        "t": "敗血症預測模型的外部驗證（JAMA Intern Med，2021）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34152373/"
+      },
+      {
+        "t": "預測模型會被自己的成功害到（JAMIA，2019）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31504588/"
+      },
+      {
+        "t": "資料改變而停用模型的實例（N Engl J Med，2021）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34260843/"
+      },
+      {
         "t": "DECIDE-AI 報告準則（2022）",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35585198/"
       },
@@ -3629,38 +3673,38 @@ window.UNITS = [
     "tags": "AI 病歷草稿、引用接地、GraphRAG、幻覺、人工簽核、淨省時",
     "status": "planned",
     "estDur": "約 15 分鐘",
-    "segWord": "步驟",
+    "segWord": "小節",
     "sections": [
       {
         "t": 0,
-        "title": "一句沒開過的藥，怎麼跑進交班單"
+        "title": "一句查不到紀錄的藥，怎麼跑進交班單"
       },
       {
-        "t": 100,
+        "t": 95,
         "title": "先鎖定：哪位病人、哪段時間"
       },
       {
-        "t": 200,
+        "t": 182,
         "title": "先查事實，再讓 AI 寫"
       },
       {
-        "t": 320,
+        "t": 287,
         "title": "把草稿拆成一句一句的主張"
       },
       {
-        "t": 430,
+        "t": 376,
         "title": "每一句對三件事：人、資料、內容"
       },
       {
-        "t": 580,
+        "t": 531,
         "title": "對不上的擋下，看不懂的轉人工"
       },
       {
-        "t": 690,
-        "title": "人看過、改過、確認，才算病歷"
+        "t": 655,
+        "title": "人看過、改過、確認，才能定稿"
       },
       {
-        "t": 800,
+        "t": 759,
         "title": "真正省了幾分鐘"
       }
     ],
@@ -3767,11 +3811,11 @@ window.UNITS = [
       },
       {
         "h": "核心觀念：夜班的交班草稿",
-        "b": "<p>情境：夜班護理師請 AI 幫林女士（虛構案例）寫交班草稿。她因急性缺血性腦中風住院。草稿很通順，中間有一句「目前服用 Warfarin 5 mg」，還附了出處。點開出處，是腦中風的診斷，不是用藥紀錄。</p>\n<p>AI 為什麼會這樣寫？因為在它讀過的大量文字裡，這類病人常和這種抗凝血藥一起出現。它寫的是「常見的句子」，不是「這位病人的事實」。</p>\n<p>安全的做法分五步：</p>\n<ol>\n<li><b>鎖定範圍：</b>只取這位病人、這段時間的資料。</li>\n<li><b>先查事實：</b>從結構化資料取出診斷、檢驗、有效醫囑。</li>\n<li><b>AI 起草：</b>只負責把事實寫成句子，每則主張都要附上依據。</li>\n<li><b>程式比對：</b>逐則核對，對不上的不顯示成已確認。</li>\n<li><b>人確認：</b>醫事人員看過、改過，再簽核。</li>\n</ol>\n<p>中間任何一步失敗，就退回原本的手寫畫面，不要硬產生一份草稿。</p>"
+        "b": "<p>情境：夜班護理師請 AI 幫林女士（虛構案例）寫交班草稿。她因急性缺血性腦中風住院。草稿很通順，中間有一句「目前服用 Warfarin 5 mg」，還附了出處。點開出處，是腦中風的診斷，不是用藥紀錄。</p>\n<p>AI 為什麼會這樣寫？因為在它讀過的大量文字裡，這類病人常和這種抗凝血藥一起出現。它寫的是「常見的句子」，不是「這位病人的事實」。</p>\n<p>安全的做法分五步：</p>\n<ol>\n<li><b>鎖定範圍：</b>只取這位病人、這段時間的資料。「這次住院」只限檢驗與心率這類會變的數值；過敏與長期用藥要跨住院查。鎖要裝在查資料的程式上，不是寫在提示詞裡。</li>\n<li><b>先查事實：</b>從結構化資料取出診斷、檢驗、有效醫囑。</li>\n<li><b>AI 起草：</b>只負責把事實寫成句子，每則主張都要附上依據。</li>\n<li><b>程式比對：</b>逐則核對，對不上的不顯示成已確認。</li>\n<li><b>人確認：</b>醫事人員看過、改過，再簽核。人改過的字也要再跑一次檢查，因為人也會打錯（本站的教學建議）。</li>\n</ol>\n<p>中間任何一步失敗，就退回原本的手寫畫面，不要硬產生一份草稿。</p>"
       },
       {
         "h": "引用要查到什麼程度",
-        "b": "<p>順序很重要：先確定引用的資料可不可信，再比對內容。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>檢查</th><th>沒過的例子</th><th>結果</th></tr></thead><tbody>\n<tr><td>有引用，而且那筆資料存在</td><td>編了一個不存在的編號</td><td>擋下</td></tr>\n<tr><td>是病歷資料，不是名詞定義</td><td>引用「檢驗值」這個分類本身</td><td>擋下</td></tr>\n<tr><td><b>同一位病人</b></td><td>引用隔壁床的血鉀</td><td>擋下</td></tr>\n<tr><td>類型相符、狀態有效</td><td>用診斷支持用藥；引用已作廢的檢驗</td><td>擋下</td></tr>\n<tr><td><b>代碼、數值、單位相符</b></td><td>心率 78 寫成 87</td><td>擋下</td></tr>\n<tr><td>句子寫的和欄位一致</td><td>欄位是 78，句子寫 87</td><td>擋下</td></tr>\n<tr><td>是不是最新一筆</td><td>早上的血鉀已經重驗</td><td>轉人工</td></tr>\n<tr><td>能不能比對</td><td>「今晚情況穩定」</td><td>轉人工</td></tr>\n</tbody></table></div>\n<p>一則主張附了三個出處，只要其中一個不對，整則就不通過。不能因為有一個是真的，就放過另外兩個。</p>\n<p><b>仍會漏掉的：</b>語氣相反但代碼數值相同的句子、草稿多寫卻沒列成主張的句子、該寫而沒寫的重要資訊。所以一定要有人看全文。規則和漏網清單見 <a href=\"#u12\">單元 12</a>。</p>"
+        "b": "<p>順序很重要：先確定引用的資料可不可信，再比對內容。</p>\n<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>檢查</th><th>沒過的例子</th><th>結果</th></tr></thead><tbody>\n<tr><td>有引用，而且那筆資料存在</td><td>編了一個不存在的編號</td><td>擋下</td></tr>\n<tr><td>是病歷資料，不是名詞定義</td><td>引用「檢驗值」這個分類本身</td><td>擋下</td></tr>\n<tr><td><b>同一位病人</b></td><td>引用隔壁床的血鉀</td><td>擋下</td></tr>\n<tr><td>類型相符、狀態有效</td><td>用診斷支持用藥；引用已作廢的檢驗</td><td>擋下</td></tr>\n<tr><td><b>代碼、數值、單位相符</b></td><td>心率 78 寫成 87；數字一樣、單位不同</td><td>擋下</td></tr>\n<tr><td>句子寫的和欄位一致</td><td>欄位是 78，句子寫 87</td><td>擋下</td></tr>\n<tr><td>是不是最新一筆</td><td>早上的血鉀已經重驗</td><td>轉人工</td></tr>\n<tr><td>能不能比對</td><td>「今晚情況穩定」</td><td>轉人工</td></tr>\n</tbody></table></div>\n<p>一則主張附了三個出處，只要其中一個不對，整則就不通過。不能因為有一個是真的，就放過另外兩個。</p>\n<p><b>仍會漏掉的：</b>語氣相反但代碼數值相同的句子、草稿多寫卻沒列成主張的句子、該寫而沒寫的重要資訊。所以一定要有人看全文。規則和漏網清單見 <a href=\"#u12\">單元 12</a>。</p>"
       },
       {
         "h": "最容易寫反的四種句子",
@@ -3879,37 +3923,37 @@ window.UNITS = [
         "title": "夜班的一通電話"
       },
       {
-        "t": 90,
+        "t": 109,
         "title": "資安、資料、AI 各管什麼"
       },
       {
-        "t": 210,
+        "t": 202,
         "title": "1 小時通報：誰適用"
       },
       {
-        "t": 330,
+        "t": 318,
         "title": "72 小時通報：兩種情況"
       },
       {
-        "t": 460,
+        "t": 448,
         "title": "哪些紀錄要留多久"
       },
       {
-        "t": 570,
+        "t": 549,
         "title": "這個 AI 是醫療器材嗎"
       },
       {
-        "t": 690,
+        "t": 668,
         "title": "改善流程還是人體研究"
       },
       {
-        "t": 800,
+        "t": 756,
         "title": "每件事都要有一個負責的人"
       }
     ],
     "formula": "",
-    "code": "// 三條通報線：條件符合就要走，可能同時符合\n知悉起 1 小時         公立醫院（公務機關），或收到書面納管通知的醫院，發生資通安全事件\n知悉起 72 小時        電子病歷安全事故，影響營運或當事人權益\n發現起 72 小時，書面  100 床以上私立或法人醫院（公立醫院準用），發生個資事故",
-    "disclaimer": "法規整理只供學習，查證日 2026-12-30。是否適用、從何時起算，由院內資安與法遵單位判斷。",
+    "code": "// 三條通報線：條件符合就要走，可能同時符合\n知悉起 1 小時         公立醫院（先當成適用，再請資安窗口確認），或收到書面納管通知的醫院，發生資通安全事件\n知悉起 72 小時        電子病歷安全事故，影響營運或當事人權益\n發現起 72 小時，書面  100 床以上私立或法人醫院（公立醫院準用），發生個資事故",
+    "disclaimer": "法規整理只供學習，查證日 2026-12-31。是否適用、從何時起算，由院內資安與法遵單位判斷。",
     "pre": [
       {
         "q": "每家醫院發生資安事件，都要在 1 小時內通報嗎？",
@@ -4031,7 +4075,7 @@ window.UNITS = [
       },
       {
         "h": "三條通報線，條件各自不同",
-        "b": "<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>時限</th><th>誰、什麼情況適用</th><th>報給誰</th></tr></thead><tbody>\n<tr><td><b>知悉起 1 小時</b></td><td>兩種身分都適用：① 本院是<b>公務機關</b>，公立醫院先當成適用，再請資安窗口確認；② 本院是被納管的「特定非公務機關」，例如經指定的關鍵基礎設施提供者（會收到<b>書面通知</b>）；公營事業或政府捐助的財團法人請窗口確認。而且發生的是資通安全事件</td><td>依主管機關或中央目的事業主管機關指定的方式</td></tr>\n<tr><td><b>知悉起 72 小時</b></td><td>電子病歷安全事故，影響醫療機構營運<b>或</b>當事人權益</td><td>直轄市、縣（市）主管機關；另依個資規定通知當事人</td></tr>\n<tr><td><b>發現起 72 小時，書面</b></td><td>總床數 100 床以上的私立醫院、醫療法人醫院或法人附設醫院，發生個資事故；<b>公立醫院準用</b>，床數怎麼算請窗口確認。條文沒有「影響營運」的門檻</td><td>地方主管機關，並副知中央主管機關；也要通知當事人</td></tr>\n</tbody></table></div>\n<p><b>還有另一條路：</b>病人可能因此受影響時，同時通知醫療品質或病安單位，由他們判斷院內病安通報與醫療事故程序。若該軟體是醫療器材並造成嚴重不良事件，醫事機構也要通報中央主管機關（醫療器材管理法第 48 條）。期限與方式另有辦法規定，請醫工或病安單位確認。</p>\n<p>三條線的條件不互斥，可能同時成立。所以每一條都要問過窗口，不要只對照其中一條。</p>\n<p><b>別和復原時限搞混：</b>適用 1 小時通報的機關（兩種身分相同），第一、二級資安事件要在 72 小時內完成損害控制或復原，重大事件（第三、四級）是 36 小時。那是「修好」的期限，不是「通報」的期限。</p>\n<p>工程師的工作是提供三件事實：幾點知道的、什麼系統、影響哪些資料。適不適用由窗口判定。</p>\n<p class=\"src\">依據：資通安全事件通報應變及演練辦法 §6、§8（公務機關）與 §11、§13（特定非公務機關）；電子病歷製作及管理辦法 §5；醫院個人資料檔案安全維護計畫實施辦法 §4、§14、§19；醫療器材管理法 §48。</p>"
+        "b": "<div class=\"nt-x\"><table class=\"nt\"><thead><tr><th>時限</th><th>誰、什麼情況適用</th><th>報給誰</th></tr></thead><tbody>\n<tr><td><b>知悉起 1 小時</b></td><td>兩種身分都適用：① 本院是<b>公務機關</b>，公立醫院先當成適用，再請資安窗口確認；② 本院是被納管的「特定非公務機關」，例如經指定的關鍵基礎設施提供者（會收到<b>書面通知</b>）；公營事業或政府捐助的財團法人請窗口確認。而且發生的是資通安全事件</td><td>依主管機關或中央目的事業主管機關指定的方式</td></tr>\n<tr><td><b>知悉起 72 小時</b></td><td>電子病歷安全事故，影響醫療機構營運<b>或</b>當事人權益</td><td>直轄市、縣（市）主管機關；另依個資規定通知當事人</td></tr>\n<tr><td><b>發現起 72 小時，書面</b></td><td>總床數 100 床以上的私立醫院、醫療法人醫院或法人附設醫院，發生個資事故；<b>公立醫院準用</b>，床數怎麼算請窗口確認。條文沒有「影響營運」的門檻</td><td>地方主管機關，並副知中央主管機關；也要通知當事人</td></tr>\n</tbody></table></div>\n<p><b>還有另一條路：</b>病人可能因此受影響時，同時通知醫療品質或病安單位，由他們判斷院內病安通報與醫療事故程序。若該軟體是醫療器材並造成嚴重不良事件，醫事機構也要通報中央主管機關（醫療器材管理法第 48 條），到指定的網路系統填報：<b>死亡或危及生命，自發現之日起 7 日內；其他嚴重情形，15 日內</b>。「有發生的可能」也算。是不是醫療器材、算不算嚴重不良事件，請醫工或病安單位判定。</p>\n<p>三條線的條件不互斥，可能同時成立。所以每一條都要問過窗口，不要只對照其中一條。</p>\n<p><b>別和復原時限搞混：</b>適用 1 小時通報的機關（兩種身分相同），第一、二級資安事件要在 72 小時內完成損害控制或復原，重大事件（第三、四級）是 36 小時。那是「修好」的期限，不是「通報」的期限。</p>\n<p>工程師的工作是提供三件事實：幾點知道的、什麼系統、影響哪些資料。適不適用由窗口判定。</p>\n<p class=\"src\">依據：資通安全事件通報應變及演練辦法 §6、§8（公務機關）與 §11、§13（特定非公務機關）；電子病歷製作及管理辦法 §5；醫院個人資料檔案安全維護計畫實施辦法 §4、§14、§19；醫療器材管理法 §48；醫療器材嚴重不良事件通報辦法 §2、§3、§5。</p>"
       },
       {
         "h": "紀錄留多久、AI 上線前送誰判定",
@@ -4039,7 +4083,7 @@ window.UNITS = [
       },
       {
         "h": "常見誤解",
-        "b": "<ul>\n<li><b>「醫院一律 72 小時內通報。」</b>公立醫院與被納管的醫院，資安事件另有 1 小時的規定。先確認本院身分。</li>\n<li><b>「我們是大醫院，一定被納管。」</b>規模不是條件。公立醫院看的是公務機關身分；私立或法人醫院看有沒有收到書面通知；公營事業或政府捐助的財團法人，沒收到通知也要請窗口確認。</li>\n<li><b>「契約寫不是醫療器材，就不是。」</b>看實際用途與功能。廣告說能提早抓出中風，契約卻寫一般軟體，要立刻請法遵與醫工確認。</li>\n<li><b>「不是醫療器材，就不用管。」</b>電子病歷、個資與資安規定照樣適用。</li>\n<li><b>「人工智慧基本法會處罰醫院。」</b>它的義務主體主要是政府，也沒有說所有醫療 AI 都是高風險。</li>\n<li><b>「個資法新制已經上路。」</b>2025-11-11 公布的修正，查證時還沒有施行。</li>\n<li><b>「歐盟 AI 法直接管臺灣醫院。」</b>沒有在歐盟提供或使用的，不直接適用，可以當採購時的參考。</li>\n</ul>"
+        "b": "<ul>\n<li><b>「醫院一律 72 小時內通報。」</b>公立醫院與被納管的醫院，資安事件另有 1 小時的規定。先確認本院身分。</li>\n<li><b>「我們是大醫院，一定被納管。」</b>規模不是條件。公立醫院先當成適用，再請資安窗口確認；私立或法人醫院看有沒有收到書面通知；公營事業或政府捐助的財團法人，沒收到通知也要請窗口確認。</li>\n<li><b>「契約寫不是醫療器材，就不是。」</b>看實際用途與功能。廣告說能提早抓出中風，契約卻寫一般軟體，要立刻請法遵與醫工確認。</li>\n<li><b>「不是醫療器材，就不用管。」</b>電子病歷、個資與資安規定照樣適用。</li>\n<li><b>「人工智慧基本法會處罰醫院。」</b>它的義務主體主要是政府，也沒有說所有醫療 AI 都是高風險。</li>\n<li><b>「個資法新制已經上路。」</b>2025-11-11 公布的修正，查證時還沒有施行。</li>\n<li><b>「歐盟 AI 法直接管臺灣醫院。」</b>沒有在歐盟提供或使用的，不直接適用，可以當採購時的參考。</li>\n</ul>"
       },
       {
         "h": "到職後怎麼用",
@@ -4060,7 +4104,7 @@ window.UNITS = [
           "先看有沒有影響醫院營運，沒有影響就不適用"
         ],
         "a": 0,
-        "w": "公立醫院先當成公務機關。公務機關與被納管的特定非公務機關都是 1 小時，依據是通報辦法第 6 條與第 11 條。只查書面通知，公立醫院就會漏報；公營事業或政府捐助的財團法人沒收到通知時，也要請資安窗口確認。床數 100 床是另一條個資事故規定的條件，影響營運則是電子病歷事故的條件。"
+        "w": "公立醫院先當成適用，再請資安窗口確認。公務機關與被納管的特定非公務機關都是 1 小時，依據是通報辦法第 6 條與第 11 條。只查書面通知，公立醫院就會漏報；公營事業或政府捐助的財團法人沒收到通知時，也要請資安窗口確認。床數 100 床是另一條個資事故規定的條件，影響營運則是電子病歷事故的條件。"
       },
       {
         "q": "一家 200 床的私立醫院發現病人個資外流，系統照常運作。哪個說法正確？",
@@ -4126,6 +4170,10 @@ window.UNITS = [
         "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030106"
       },
       {
+        "t": "醫療器材嚴重不良事件通報辦法",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030124"
+      },
+      {
         "t": "TFDA《醫用軟體分類分級參考指引》（2026-12-29 發布）",
         "url": "https://www.fda.gov.tw/TC/siteListContent.aspx?sid=11652&id=52326"
       },
@@ -4143,6 +4191,6 @@ window.UNITS = [
       }
     ],
     "next": "15 個單元到這裡結束。回到工作台的「路線」，填上到職日，挑本週要做的第一件事。",
-    "read": "閱讀與練習約 25 分鐘"
+    "read": "閱讀與練習約 30 分鐘"
   }
 ];
