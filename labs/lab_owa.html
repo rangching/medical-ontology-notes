@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沒寫，代表沒有嗎？｜開放世界與封閉世界</title>
+<style>
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --surface2:#E6EAF3; --line:#CDD4E3; --axis:#7F89A6;
+  --text:#1C2340; --dim:#4E5874; --accent:#2340C8; --ink:#1C2340; --tag:#FFD23F;
+  --off:#8A5200; --warn:#B3261E; --ok:#0B6B57;
+  --f-head:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-code:ui-monospace,"SF Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--f-head);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.35}
+h1{font-size:26px;text-wrap:balance}
+h2{font-size:19px}
+h3{font-size:17px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+code{font-family:var(--f-code);font-size:13px;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dim{color:var(--dim)}
+.lead{margin-top:6px;max-width:46em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 情境 */
+.scenes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 14px}
+.btn{min-height:44px;padding:6px 16px;border:1px solid var(--axis);border-radius:8px;background:var(--surface)}
+.btn:hover{background:var(--surface2)}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+
+/* 對照表：左邊填資料，右邊三種讀法 */
+.board{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.heads,.row{display:grid;grid-template-columns:270px repeat(3,minmax(0,1fr))}
+.heads>*,.row>*{padding:14px 16px;min-width:0}
+.heads>*+*,.row>*+*{border-left:1px solid var(--line)}
+.row{border-top:1px solid var(--line)}
+.head .how{font-size:14px;color:var(--dim);line-height:1.55;margin-top:2px}
+.head.bad{background:repeating-linear-gradient(135deg,#fff 0 10px,#FBF1F0 10px 20px);border-top-right-radius:12px}
+.verdict{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:800;font-size:18px;line-height:1.35}
+.sub{font-size:14px;color:var(--dim);line-height:1.55;margin-top:4px}
+.ico{width:26px;height:26px;flex:none}
+.k-pass{color:var(--ok)} .k-stop{color:var(--warn)} .k-ask{color:var(--off)} .k-unknown{color:var(--dim)} .k-leak{color:var(--warn)}
+
+fieldset{border:0;margin:0;min-width:0}
+legend{padding:0;font-weight:800;font-size:17px;float:left;width:100%}
+.seg{clear:both;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--axis);border-radius:8px;overflow:hidden;margin-top:6px}
+.seg label{position:relative;cursor:pointer}
+.seg label+label{border-left:1px solid var(--axis)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;font-size:14px;text-align:center;padding:0 2px}
+.seg label:hover span{background:var(--surface2)}
+.seg input:checked+span{background:var(--ink);color:#fff;font-weight:700}
+.seg input:focus-visible+span{outline:3px solid var(--tag);outline-offset:-4px}
+.says{font-size:14px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere}
+.says i{font-style:normal;border:1px dashed var(--axis);border-radius:4px;padding:0 10px;color:var(--dim)}
+
+.cell .who{display:none}
+.cell .res{display:flex;gap:8px;align-items:flex-start;font-weight:700;line-height:1.5}
+.cell .res .ico{width:22px;height:22px;margin-top:1px}
+.cell .note{font-size:14px;line-height:1.55;margin:2px 0 0 30px}
+details.why{margin:2px 0 0 30px}
+details.why summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28px;display:flex;align-items:center;width:max-content}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::before{content:"＋";margin-right:4px}
+details.why[open] summary::before{content:"－"}
+.proof{margin:2px 0 4px;padding:0;list-style:none;font-size:13px;line-height:1.6}
+.proof li{padding:4px 0;border-top:1px solid var(--line)}
+.proof b{display:block;color:var(--dim);font-weight:700}
+.proof code{display:block}
+.changed{animation:flash .7s ease-out}
+@keyframes flash{from{background:var(--tag)}to{background:transparent}}
+
+.sum{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface2);border-radius:0 0 12px 12px}
+.sum strong{font-variant-numeric:tabular-nums}
+.key{margin:20px 0;padding:16px 20px;background:var(--ink);color:#fff;border-radius:12px}
+.key h2{color:var(--tag)}
+.key code{color:#fff;font-size:15px}
+.idea{margin:20px 0;max-width:46em}
+.idea p{margin-top:4px}
+
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.q legend{font-size:16px;line-height:1.55;margin-bottom:8px}
+.q .opts{clear:both;display:grid;gap:8px}
+.q .opts button{width:100%;text-align:left;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.q .opts button[data-mark]{font-weight:700;opacity:1;color:var(--text)}
+.q .opts button[data-mark=right]{border:2px solid var(--ok)}
+.q .opts button[data-mark=wrong]{border:2px dashed var(--warn)}
+.q .opts em{font-style:normal;font-size:14px;white-space:nowrap}
+.q .fb{font-size:15px;line-height:1.6;margin-top:10px}
+.q .try{margin-top:8px;font-size:15px}
+.more{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.more pre{margin:6px 0 14px;font:13px/1.65 var(--f-code);white-space:pre-wrap;overflow-wrap:anywhere}
+.more p{font-size:15px;margin:4px 0 8px;max-width:46em}
+.foot{margin-top:16px;font-size:14px;color:var(--dim);max-width:52em}
+
+@media (max-width:860px){
+  .wrap{padding:16px 12px 32px}
+  h1{font-size:23px}
+  .heads{grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:0;z-index:5;background:var(--surface);border-radius:12px 12px 0 0;box-shadow:0 1px 0 var(--line)}
+  .heads .first,.head .how,.head .sub{display:none}
+  .heads>*{padding:8px}
+  .heads>.first+*{border-left:0}
+  .head h2{font-size:14px;white-space:nowrap}
+  .verdict{font-size:14px;gap:4px;margin-top:2px;align-items:flex-start}
+  .verdict .ico{width:18px;height:18px;margin-top:1px}
+  .row{grid-template-columns:1fr;border-top:8px solid var(--bg)}
+  .row>*+*{border-left:0;border-top:1px solid var(--line)}
+  .row>*{padding:12px}
+  .row>.cell{padding:8px 12px}
+  .cell .who{display:block;font-size:13px;color:var(--dim);line-height:1.5}
+  .quiz{grid-template-columns:1fr}
+  .btn{padding:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l4 4 7-8.5" fill="none" stroke="#fff" stroke-width="2.6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7.5 1h9L23 7.5v9L16.5 23h-9L1 16.5v-9z" fill="currentColor"/><path d="M6 12h12" stroke="#fff" stroke-width="3.4"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M12 1.5L23.5 22H.5z" fill="currentColor"/><path d="M12 9v6M12 17v2.6" stroke="#fff" stroke-width="2.6"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.4 2.6"/><path d="M8.7 9.4a3.3 3.3 0 1 1 4.7 3c-1 .5-1.4 1-1.4 2.1M12 16.2v2.2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-leak" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="2.8"/></symbol>
+</svg>
+
+<main class="wrap">
+  <h1>沒寫，代表沒有嗎？</h1>
+  <p class="lead">不代表。空白只說明「資料裡沒有」，沒有說「病人沒有」。下面是一位合成病人的處方，正要放行。改動四個欄位，看三種讀法各怎麼判斷。</p>
+
+  <div class="scenes" role="group" aria-label="載入情境" id="scenes"></div>
+
+  <section class="board" aria-label="三種讀法對照">
+    <div class="heads" id="heads"></div>
+    <div id="rows"></div>
+    <p class="sum" id="sum"></p>
+  </section>
+  <p class="sr" id="live" role="status"></p>
+
+  <section class="key">
+    <h2>在工作上怎麼用</h2>
+    <p>接資料時，來源空白就保持空白，不要補成「沒有」或 <code>false</code>；必填欄位在檢核規則寫 <code>sh:minCount 1</code>，畫面顯示「未確認」。</p>
+  </section>
+
+  <section class="idea">
+    <h2>封閉世界不是壞東西，要看拿來問什麼</h2>
+    <p>封閉世界的意思是「資料裡沒列的，就當作不成立」。拿來問資料：「有沒有這個欄位？」沒列就是缺，可以放心擋下。拿來問病人：「有沒有過敏？」沒列就猜沒有，會出事。</p>
+    <p>「明確沒有」也不一定能放行。過敏「沒有」是有用的答案；單位「沒有」代表已經知道缺什麼，但數值還是不能用，所以轉人工去問檢驗科。</p>
+  </section>
+
+  <section aria-labelledby="qz">
+    <h2 id="qz">三題小測</h2>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <details class="more"><summary>看這筆資料的三元組</summary>
+    <p>三元組是一句最短的資料：「誰、什麼關係、什麼」。欄位空白時，那一句就不存在。</p>
+    <pre id="triples"></pre>
+  </details>
+  <details class="more"><summary>看全部規則</summary>
+    <p>推論規則只會從已經寫下的資料，得出新結論：</p>
+    <pre id="orules"></pre>
+    <p>檢核規則用 SHACL 寫。SHACL 是檢查資料欄位的規則語言。嚴重度不會自動變成動作，是這支程式自己讀嚴重度：<code>sh:Violation</code> 擋下，<code>sh:Warning</code> 轉人工。</p>
+    <pre id="srules"></pre>
+    <p>錯誤示範用的是同一份檢核規則，只拿掉有 <code>sh:minCount 1</code> 的那幾條。</p>
+  </details>
+  <p class="foot">病人、處方、藥品與檢驗值都是合成資料；擋下或轉人工的分級是教學示範規則，請依院內規定調整。這裡模擬「放行前」那一關，所以才查簽核；送審前的草稿還沒簽核是正常的。檢核通過只代表符合已寫的規則，不保證內容正確。</p>
+</main>
+
+<script id="core">
+/* 規則核心：不碰畫面。reference.py 會從本檔取出這一段，交給 node 執行，與 rdflib／owlrl／pyshacl 逐項比對。 */
+var LabCore = (function () {
+  "use strict";
+  var FIELDS = ["allergy", "risk", "unit", "sign"], STATES = ["value", "none", "blank"];
+  var NS = "https://example.org/lab-owa#";
+
+  // ---------- 資料：每個欄位的狀態會寫出哪些三元組；空白＝一句都不寫 ----------
+  var BASE = [
+    ["ex:pat1", "a", "ex:Patient"],
+    ["ex:order1", "a", "ex:Order"],
+    ["ex:order1", "ex:forPatient", "ex:pat1"],
+    ["ex:order1", "ex:drugItem", "ex:item1"],
+    ["ex:order1", "ex:usesLab", "ex:k1"],
+    ["ex:item1", "a", "ex:DemoDrugA"],
+    ["ex:k1", "a", "ex:PotassiumResult"],
+    ["ex:k1", "ex:number", "4.2"],
+    ["ex:DemoDrugA", "rdfs:subClassOf", "ex:DemoPainkiller"],
+    ["ex:AllergyConflictOrder", "rdfs:subClassOf", "ex:NotReadyOrder"],
+    ["ex:RiskOrder", "rdfs:subClassOf", "ex:NotReadyOrder"],
+    ["ex:UnitMissingOrder", "rdfs:subClassOf", "ex:NotReadyOrder"],
+    ["ex:UnsignedOrder", "rdfs:subClassOf", "ex:NotReadyOrder"]
+  ];
+  var WRITE = {
+    allergy: { value: [["ex:pat1", "ex:allergyStatus", '"has-allergy"'], ["ex:pat1", "ex:allergicTo", "ex:DemoPainkiller"]],
+               none: [["ex:pat1", "ex:allergyStatus", '"no-known-drug-allergy"']], blank: [] },
+    risk: { value: [["ex:order1", "ex:renalRisk", "true"]], none: [["ex:order1", "ex:renalRisk", "false"]], blank: [] },
+    unit: { value: [["ex:k1", "ex:unitCode", '"mmol/L"']], none: [["ex:k1", "ex:unitAbsent", '"source-not-provided"']], blank: [] },
+    sign: { value: [["ex:order1", "ex:signedOff", "true"]], none: [["ex:order1", "ex:signedOff", "false"]], blank: [] }
+  };
+  function build(state) {
+    return FIELDS.reduce(function (g, f) { return g.concat(WRITE[f][state[f]]); }, BASE.slice());
+  }
+
+  // ---------- 開放世界：只往前推，不把「找不到」當成證據 ----------
+  var RULES = [
+    { id: "R1", text: "屬於小類，就屬於大類", if: [["?x", "a", "?c"], ["?c", "rdfs:subClassOf", "?d"]], then: ["?x", "a", "?d"] },
+    { id: "O1", text: "病人對某類藥過敏，處方的藥又屬於那一類，就是過敏衝突", if: [["?o", "ex:drugItem", "?i"], ["?i", "a", "?c"], ["?o", "ex:forPatient", "?p"], ["?p", "ex:allergicTo", "?c"]], then: ["?o", "a", "ex:AllergyConflictOrder"] },
+    { id: "O2", text: "明確記錄沒有已知藥物過敏，就沒有過敏衝突", if: [["?o", "ex:forPatient", "?p"], ["?p", "ex:allergyStatus", '"no-known-drug-allergy"']], then: ["?o", "a", "ex:NoAllergyConflictOrder"] },
+    { id: "O3", text: "風險註記為 true，就是有風險", if: [["?o", "ex:renalRisk", "true"]], then: ["?o", "a", "ex:RiskOrder"] },
+    { id: "O4", text: "風險註記為 false，就是評估過沒有風險", if: [["?o", "ex:renalRisk", "false"]], then: ["?o", "a", "ex:NoRiskOrder"] },
+    { id: "O5", text: "引用的檢驗寫了單位代碼，單位就是已知", if: [["?o", "ex:usesLab", "?k"], ["?k", "ex:unitCode", "?u"]], then: ["?o", "a", "ex:UnitKnownOrder"] },
+    { id: "O6", text: "引用的檢驗登記「來源沒提供單位」，就是確定沒附", if: [["?o", "ex:usesLab", "?k"], ["?k", "ex:unitAbsent", '"source-not-provided"']], then: ["?o", "a", "ex:UnitMissingOrder"] },
+    { id: "O7", text: "簽核為 true，就是已簽核", if: [["?o", "ex:signedOff", "true"]], then: ["?o", "a", "ex:SignedOrder"] },
+    { id: "O8", text: "簽核為 false，就是確定未簽核", if: [["?o", "ex:signedOff", "false"]], then: ["?o", "a", "ex:UnsignedOrder"] },
+    { id: "O9", text: "四件事都有正面證據，才推得出可以放行", if: [["?o", "a", "ex:NoAllergyConflictOrder"], ["?o", "a", "ex:NoRiskOrder"], ["?o", "a", "ex:UnitKnownOrder"], ["?o", "a", "ex:SignedOrder"]], then: ["?o", "a", "ex:ReadyOrder"] }
+  ];
+  // 每個問題問兩次：推得出「是」嗎？推得出「不是」嗎？都推不出就是不知道。
+  var ASK = {
+    allergy: { yes: "ex:AllergyConflictOrder", no: "ex:NoAllergyConflictOrder" },
+    risk: { yes: "ex:RiskOrder", no: "ex:NoRiskOrder" },
+    unit: { yes: "ex:UnitKnownOrder", no: "ex:UnitMissingOrder" },
+    sign: { yes: "ex:SignedOrder", no: "ex:UnsignedOrder" },
+    release: { yes: "ex:ReadyOrder", no: "ex:NotReadyOrder" }
+  };
+  var key = function (t) { return t.join(" "); };
+  var isVar = function (x) { return x.charAt(0) === "?"; };
+  function fill(p, env) { return p.map(function (x) { return isVar(x) && env[x] !== undefined ? env[x] : x; }); }
+  function match(p, t, env) {
+    var e = Object.assign({}, env);
+    for (var i = 0; i < 3; i++) {
+      if (!isVar(p[i])) { if (p[i] !== t[i]) return null; }
+      else if (e[p[i]] === undefined) e[p[i]] = t[i];
+      else if (e[p[i]] !== t[i]) return null;
+    }
+    return e;
+  }
+  function solve(body, graph, env, used, out) {
+    if (!body.length) { out.push({ env: env, used: used }); return out; }
+    graph.forEach(function (t) {
+      var e = match(body[0], t, env);
+      if (e) solve(body.slice(1), graph, e, used.concat([t]), out);
+    });
+    return out;
+  }
+  function infer(data) {
+    var graph = data.slice(), seen = {}, from = {}, grew = true;
+    graph.forEach(function (t) { seen[key(t)] = true; });
+    while (grew) {
+      grew = false;
+      RULES.forEach(function (r) {
+        solve(r.if, graph.slice(), {}, [], []).forEach(function (s) {
+          var t = fill(r.then, s.env);
+          if (seen[key(t)]) return;
+          seen[key(t)] = true; from[key(t)] = { rule: r.id, used: s.used }; graph.push(t); grew = true;
+        });
+      });
+    }
+    return { graph: graph, seen: seen, from: from };
+  }
+  function proof(t, inf) {            // 往回追：用到哪幾條規則、哪幾句原始資料
+    var facts = [], rules = [];
+    (function walk(x) {
+      var d = inf.from[key(x)];
+      if (!d) { if (facts.indexOf(key(x)) < 0) facts.push(key(x)); return; }
+      d.used.forEach(walk);
+      if (rules.indexOf(d.rule) < 0) rules.push(d.rule);
+    })(t);
+    return { facts: facts, rules: rules };
+  }
+  function missing(cls, graph) {      // 推不出來時：哪條規則還缺哪幾句
+    var r = RULES.filter(function (x) { return x.then[2] === cls; })[0], best = null;
+    if (!r) return null;
+    (function go(i, env, lack) {
+      if (best && lack.length >= best.length) return;
+      if (i === r.if.length) { best = lack; return; }
+      graph.forEach(function (t) { var e = match(r.if[i], t, env); if (e) go(i + 1, e, lack); });
+      go(i + 1, env, lack.concat([r.if[i]]).map(function (p) { return fill(p, env); }));
+    })(0, { "?o": "ex:order1" }, []);
+    return { rule: r.id, lack: best.map(key) };
+  }
+  function readOpen(inf) {
+    var out = {};
+    Object.keys(ASK).forEach(function (q) {
+      var res = "unknown", why = null;
+      ["yes", "no"].forEach(function (a) {
+        var t = ["ex:order1", "a", ASK[q][a]];
+        if (inf.seen[key(t)]) { res = a; why = proof(t, inf); }
+      });
+      out[q] = { answer: res, proof: why, missing: why ? null : [missing(ASK[q].yes, inf.graph), missing(ASK[q].no, inf.graph)].filter(Boolean) };
+    });
+    return out;
+  }
+
+  // ---------- 封閉世界檢核：把眼前的資料當成全部，逐條檢查 ----------
+  var SHAPES = [
+    { id: "C1", field: "allergy", target: "ex:Patient", path: ["ex:allergyStatus"], minCount: 1, severity: "Warning", message: "缺過敏狀態，請人補問" },
+    { id: "C2", field: "allergy", target: "ex:Order", notClass: "ex:AllergyConflictOrder", severity: "Violation", message: "處方的藥和過敏紀錄衝突" },
+    { id: "C3", field: "risk", target: "ex:Order", path: ["ex:renalRisk"], minCount: 1, severity: "Warning", message: "腎毒性風險未評估，請藥師評估" },
+    { id: "C4", field: "risk", target: "ex:Order", path: ["ex:renalRisk"], in: ["false"], severity: "Warning", message: "有腎毒性風險，請藥師覆核" },
+    { id: "C5", field: "unit", target: "ex:PotassiumResult", path: ["ex:unitCode", "ex:unitAbsent"], minCount: 1, severity: "Violation", message: "血鉀缺單位，退回來源補資料" },
+    { id: "C6", field: "unit", target: "ex:PotassiumResult", path: ["ex:unitAbsent"], maxCount: 0, severity: "Warning", message: "來源沒提供單位，請向檢驗科確認" },
+    { id: "C7", field: "sign", target: "ex:Order", path: ["ex:signedOff"], minCount: 1, severity: "Violation", message: "缺簽核紀錄，不能放行" },
+    { id: "C8", field: "sign", target: "ex:Order", path: ["ex:signedOff"], in: ["true"], severity: "Violation", message: "已記錄未簽核，不能放行" }
+  ];
+  function check(inf, shapes) {
+    var log = [];
+    shapes.forEach(function (s) {
+      inf.graph.filter(function (t) { return t[1] === "a" && t[2] === s.target; }).forEach(function (n) {
+        var found = s.path
+          ? inf.graph.filter(function (t) { return t[0] === n[0] && s.path.indexOf(t[1]) >= 0; })
+          : inf.graph.filter(function (t) { return t[0] === n[0] && t[1] === "a" && t[2] === s.notClass; });
+        var fails = 0;
+        if (s.minCount !== undefined && found.length < s.minCount) fails = 1;
+        if (s.maxCount !== undefined && found.length > s.maxCount) fails = 1;
+        if (s.in) fails = found.filter(function (t) { return s.in.indexOf(t[2]) < 0; }).length;
+        if (s.notClass && found.length) fails = 1;
+        log.push({ shape: s.id, focus: n[0], found: found.map(key), fails: fails });
+      });
+    });
+    return log;
+  }
+  var shapeOf = function (id) { return SHAPES.filter(function (s) { return s.id === id; })[0]; };
+  function decide(log) {              // 程式自己讀嚴重度：有 Violation 就擋下，只有 Warning 就轉人工
+    var bad = log.filter(function (l) { return l.fails; }).map(function (l) { return shapeOf(l.shape).severity; });
+    return bad.indexOf("Violation") >= 0 ? "stop" : bad.length ? "ask" : "pass";
+  }
+  function readClosed(inf, shapes) {
+    var log = check(inf, shapes), out = { verdict: decide(log), log: log, field: {} };
+    FIELDS.forEach(function (f) {
+      var mine = log.filter(function (l) { return shapeOf(l.shape).field === f; });
+      out.field[f] = { verdict: decide(mine), log: mine };
+    });
+    return out;
+  }
+
+  function evaluate(state) {
+    var data = build(state), inf = infer(data), strict = readClosed(inf, SHAPES);
+    var naive = readClosed(inf, SHAPES.filter(function (s) { return !s.minCount; }));   // 錯誤示範：拿掉必填規則
+    naive.swallowed = strict.log.filter(function (l) { return l.fails && shapeOf(l.shape).minCount; }).map(function (l) { return l.shape; });
+    naive.leak = naive.verdict === "pass" && strict.verdict !== "pass";
+    return { data: data, inferred: inf.graph.slice(data.length), from: inf.from, open: readOpen(inf), closed: strict, naive: naive };
+  }
+  function allStates() {
+    var out = [{}];
+    FIELDS.forEach(function (f) {
+      out = [].concat.apply([], out.map(function (s) { return STATES.map(function (v) { var n = Object.assign({}, s); n[f] = v; return n; }); }));
+    });
+    return out;
+  }
+
+  // ---------- 印成標準寫法（畫面顯示與 reference.py 比對共用） ----------
+  var PREFIX = "@prefix ex: <" + NS + "> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n";
+  function dataTurtle(triples) { return PREFIX + triples.map(function (t) { return key(t) + " ."; }).join("\n") + "\n"; }
+  function shapeTurtle(s) {
+    var tail = "sh:severity sh:" + s.severity + " ;\n    sh:message \"" + s.message + "\"";
+    if (s.notClass) return "ex:" + s.id + " a sh:NodeShape ;\n  sh:targetClass " + s.target + " ;\n    sh:not [ sh:class " + s.notClass + " ] ;\n    " + tail + " .";
+    var rule = s.minCount !== undefined ? "sh:minCount " + s.minCount : s.maxCount !== undefined ? "sh:maxCount " + s.maxCount : "sh:in ( " + s.in.join(" ") + " )";
+    var path = s.path.length > 1 ? "[ sh:alternativePath ( " + s.path.join(" ") + " ) ]" : s.path[0];
+    return "ex:" + s.id + " a sh:PropertyShape ;\n  sh:targetClass " + s.target + " ;\n    sh:path " + path + " ;\n    " + rule + " ;\n    " + tail + " .";
+  }
+  function shapesTurtle() { return PREFIX + SHAPES.map(shapeTurtle).join("\n"); }
+
+  return { FIELDS: FIELDS, STATES: STATES, RULES: RULES, SHAPES: SHAPES, evaluate: evaluate, allStates: allStates, shapeOf: shapeOf, shapeTurtle: shapeTurtle, shapesTurtle: shapesTurtle, dataTurtle: dataTurtle, key: key };
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var C = LabCore, $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var icon = function (k) { return '<svg class="ico k-' + k + '" aria-hidden="true"><use href="#i-' + k + '"/></svg>'; };
+
+  // 畫面用詞。判斷結果由 LabCore 算出，這裡只負責把結果翻成白話。
+  var UI = {
+    allergy: { name: "過敏紀錄", says: { value: "對「示範止痛藥類」過敏", none: "問過了，沒有已知藥物過敏" },
+      open: { yes: "已知：對這類藥過敏", no: "已知：問過，沒有藥物過敏", unknown: "不知道有沒有過敏" }, ok: "過敏狀態有寫，也沒有衝突", guess: "當成「沒有過敏」" },
+    risk: { name: "腎毒性風險", says: { value: "有風險", none: "評估過，沒有風險" },
+      open: { yes: "已知：有風險", no: "已知：沒有風險", unknown: "不知道有沒有風險" }, ok: "評估過，沒有風險", guess: "當成「沒有風險」" },
+    unit: { name: "血鉀單位", says: { value: "4.2，單位代碼 mmol/L", none: "4.2，已登記「來源沒提供單位」" },
+      open: { yes: "已知：有寫單位", no: "已知：來源沒附單位", unknown: "不知道單位是什麼" }, ok: "單位有寫", guess: "當成「單位沒有問題」" },
+    sign: { name: "簽核", says: { value: "已簽核", none: "已記錄：未簽核" },
+      open: { yes: "已知：已簽核", no: "已知：未簽核", unknown: "不知道簽了沒" }, ok: "已簽核", guess: "當成「沒有簽核問題」" }
+  };
+  var STATE = { value: "有值", none: "明確沒有", blank: "空白" };
+  var OPEN_ICON = { allergy: { yes: "stop", no: "pass" }, risk: { yes: "ask", no: "pass" }, unit: { yes: "pass", no: "ask" }, sign: { yes: "pass", no: "stop" } };
+  var DO = { pass: "放行", ask: "轉人工", stop: "擋下" };
+  var HEAD = [
+    { id: "open", name: "開放世界", how: "空白＝不知道。只根據寫下來的資料推論，不拿空白當證據。" },
+    { id: "closed", name: "封閉世界檢核", how: "空白＝缺資料。該填沒填，就擋下或轉人工。" },
+    { id: "naive", name: "錯誤示範", how: "空白＝沒有。只找寫出來的問題，沒寫就當沒事。" }
+  ];
+  var SCENES = [
+    { name: "情境一：剛到院，過敏還沒問", s: { allergy: "blank", risk: "none", unit: "value", sign: "value" } },
+    { name: "情境二：交接漏填風險與簽核", s: { allergy: "none", risk: "blank", unit: "value", sign: "blank" } },
+    { name: "情境三：四格都寫清楚", s: { allergy: "none", risk: "none", unit: "value", sign: "value" } }
+  ];
+  var state = Object.assign({}, SCENES[0].s), opened = {}, last = {};
+
+  function li(title, codes) { return "<li><b>" + title + "</b>" + codes.map(function (c) { return "<code>" + esc(c) + "</code>"; }).join("") + "</li>"; }
+  function ruleText(id) { var r = C.RULES.filter(function (x) { return x.id === id; })[0]; return id + "　" + r.text; }
+  function openWhy(o) {
+    if (o.proof) return li("用到的資料", o.proof.facts) + o.proof.rules.map(function (r) { return "<li><b>用到的規則</b>" + esc(ruleText(r)) + "</li>"; }).join("");
+    return o.missing.map(function (m) { return "<li><b>規則 " + m.rule + " 用不上，缺這句資料</b>" + m.lack.map(function (c) { return "<code>" + esc(c) + "</code>"; }).join("") + "</li>"; }).join("");
+  }
+  function shapeWhat(s) {
+    if (s.notClass) return "不可以是過敏衝突的處方";
+    var p = s.path.join(" 或 ");
+    return s.minCount !== undefined ? p + " 至少要有 " + s.minCount + " 筆（sh:minCount）"
+      : s.maxCount !== undefined ? p + " 最多 " + s.maxCount + " 筆（sh:maxCount）"
+      : p + " 有寫的話，只能是 " + s.in.join("、") + "（sh:in）";
+  }
+  function closedWhy(log) {
+    return log.map(function (l) {
+      var s = C.shapeOf(l.shape), d = l.found.length && s.notClass ? now.from[l.found[0]] : null;
+      return "<li><b>規則 " + s.id + "：" + (l.fails ? "不符合" : "符合") + "</b>" + esc(shapeWhat(s)) +
+        "<code>" + (l.found.length ? "找到：" + esc(l.found.join("；")) : "在 " + esc(l.focus) + " 找到 0 筆") + "</code>" +
+        (d ? "由推論規則 " + d.rule + " 得出，依據：<code>" + d.used.map(function (u) { return esc(C.key(u)); }).join("；") + "</code>" : "") + "</li>";
+    }).join("");
+  }
+  function failMsg(log) { return log.filter(function (l) { return l.fails; }).map(function (l) { return C.shapeOf(l.shape).message; }).join("；"); }
+
+  function cellOf(col, f, r) {
+    var u = UI[f];
+    if (col === "open") {
+      var o = r.open[f];
+      return { icon: o.answer === "unknown" ? "unknown" : OPEN_ICON[f][o.answer], text: u.open[o.answer], note: o.answer === "unknown" ? "不能推論「沒有」，也不會報錯" : "", why: openWhy(o) };
+    }
+    var c = r[col].field[f];
+    if (col === "naive") {
+      var lost = r.naive.swallowed.filter(function (id) { return C.shapeOf(id).field === f; });
+      if (lost.length) return { icon: "leak", text: u.guess, note: "資料裡沒有這句話，是程式猜的",
+        why: "<li><b>被拿掉的規則 " + lost.join("、") + "</b>" + esc(lost.map(function (id) { return shapeWhat(C.shapeOf(id)); }).join("；")) + "，沒人查，所以沒人發現。</li>" + closedWhy(c.log) };
+    }
+    return { icon: c.verdict, text: DO[c.verdict] === "放行" ? "通過" : DO[c.verdict], note: c.verdict === "pass" ? u.ok : failMsg(c.log), why: closedWhy(c.log) };
+  }
+  function verdictOf(col, r) {
+    if (col === "open") {
+      var a = r.open.release.answer;
+      return a === "yes" ? { icon: "pass", text: "推得出可放行", sub: "四件事都有正面證據。" }
+        : a === "no" ? { icon: "stop", text: "推得出不可放行", sub: "有寫下來的反證，不能直接放行。" }
+        : { icon: "unknown", text: "推不出來", sub: "它只說不知道，不會幫你擋。" };
+    }
+    var v = r[col].verdict, n = r[col].log.filter(function (l) { return l.fails; }).length;
+    if (col === "naive" && r.naive.leak) return { icon: "leak", text: "錯放", sub: "有 " + r.naive.swallowed.length + " 格空白被當成沒事，直接放行。" };
+    return { icon: v, text: DO[v], sub: v === "pass" ? "檢核規則全部符合。" : "有 " + n + " 條規則不符合。" };
+  }
+
+  // ---------- 骨架只建一次，之後只換內容，鍵盤焦點才不會跳掉 ----------
+  $("scenes").innerHTML = SCENES.map(function (s, i) { return '<button type="button" class="btn" data-scene="' + i + '">' + s.name + "</button>"; }).join("");
+  $("heads").innerHTML = '<div class="first"><h2>這筆資料寫了什麼</h2><p class="sub">每一格選一種狀態。「明確沒有」是有人確認過並寫下來；「空白」是什麼都沒寫。</p></div>' +
+    HEAD.map(function (h) { return '<div class="head' + (h.id === "naive" ? " bad" : "") + '"><h2>' + h.name + '</h2><p class="how">' + h.how + '</p><p class="verdict" id="v-' + h.id + '"></p><p class="sub" id="s-' + h.id + '"></p></div>'; }).join("");
+  $("rows").innerHTML = C.FIELDS.map(function (f) {
+    return '<div class="row"><fieldset><legend>' + UI[f].name + '</legend><div class="seg">' + C.STATES.map(function (s) {
+      return '<label><input type="radio" name="' + f + '" value="' + s + '"><span>' + STATE[s] + "</span></label>"; }).join("") +
+      '</div><p class="says" id="says-' + f + '"></p></fieldset>' +
+      HEAD.map(function (h) { return '<div class="cell"><p class="who">' + h.name + "：" + h.how.split("。")[0] + '</p><div id="c-' + h.id + "-" + f + '"></div><details class="why" data-k="' + h.id + "-" + f + '"><summary><span>依據<span class="sr">：' + h.name + "，" + UI[f].name + '</span></span></summary><ul class="proof" id="w-' + h.id + "-" + f + '"></ul></details></div>'; }).join("") + "</div>";
+  }).join("");
+
+  function put(id, html) {            // 內容有變才換，並短暫標示
+    var el = $(id);
+    if (last[id] === html) return;
+    el.innerHTML = html;
+    if (last[id] !== undefined) { el.classList.remove("changed"); void el.offsetWidth; el.classList.add("changed"); }
+    last[id] = html;
+  }
+  var now;
+  function render() {
+    var r = now = C.evaluate(state), say = [];
+    C.FIELDS.forEach(function (f) {
+      document.querySelectorAll('input[name="' + f + '"]').forEach(function (i) { i.checked = i.value === state[f]; });
+      $("says-" + f).innerHTML = state[f] === "blank" ? "資料寫著：<i>（什麼都沒寫）</i>" + (f === "unit" ? " 只有數值 4.2" : "") : "資料寫著：" + UI[f].says[state[f]];
+      HEAD.forEach(function (h) {
+        var c = cellOf(h.id, f, r);
+        put("c-" + h.id + "-" + f, '<p class="res">' + icon(c.icon) + "<span>" + c.text + "</span></p>" + (c.note ? '<p class="note dim">' + c.note + "</p>" : ""));
+        $("w-" + h.id + "-" + f).innerHTML = c.why;
+      });
+    });
+    HEAD.forEach(function (h) {
+      var v = verdictOf(h.id, r);
+      put("v-" + h.id, icon(v.icon) + "<span>" + v.text + "</span>");
+      $("s-" + h.id).textContent = v.sub;
+      say.push(h.name + "：" + v.text);
+    });
+    $("live").textContent = say.join("。");
+    document.querySelectorAll("[data-scene]").forEach(function (b) {
+      var s = SCENES[b.dataset.scene].s;
+      b.setAttribute("aria-pressed", C.FIELDS.every(function (f) { return s[f] === state[f]; }));
+    });
+    $("triples").textContent = "# 寫下來的資料\n" + r.data.map(function (t) { return C.key(t) + " ."; }).join("\n") +
+      "\n\n# 推論出來的\n" + (r.inferred.map(function (t) { return C.key(t) + " .   # 規則 " + r.from[C.key(t)].rule; }).join("\n"));
+  }
+  $("rows").addEventListener("change", function (e) { if (e.target.name) { state[e.target.name] = e.target.value; render(); } });
+  $("scenes").addEventListener("click", function (e) { var b = e.target.closest("[data-scene]"); if (b) { Object.assign(state, SCENES[b.dataset.scene].s); render(); } });
+
+  // ---------- 全部填法跑一遍 ----------
+  var all = C.allStates().map(C.evaluate), n = function (fn) { return all.filter(fn).length; };
+  $("sum").innerHTML = "把 <strong>" + all.length + "</strong> 種填法全部跑一遍：封閉世界檢核只放行 <strong>" + n(function (r) { return r.closed.verdict === "pass"; }) +
+    "</strong> 種，錯誤示範放行 <strong>" + n(function (r) { return r.naive.verdict === "pass"; }) + "</strong> 種，多出來的 <strong>" + n(function (r) { return r.naive.leak; }) +
+    "</strong> 種都有空白欄位。沒有空白時，兩者結果一樣，所以只用完整資料測試，測不出這個錯。";
+
+  // ---------- 小測：正解由同一套規則算出 ----------
+  var good = SCENES[2].s, but = function (o) { return Object.assign({}, good, o); };
+  var QUIZ = [
+    { q: "過敏欄空白。只看開放世界的推論，「這位病人有沒有過敏」的答案是？", s: but({ allergy: "blank" }),
+      opts: [["no", "沒有過敏"], ["unknown", "不知道"], ["yes", "有過敏"]], ans: function (r) { return r.open.allergy.answer; },
+      fb: "「有」和「沒有」都要有寫下來的資料支持。空白兩邊都不支持，只能回答不知道。" },
+    { q: "處方漏填腎毒性風險。規則只寫「有填的話要是 false」（sh:in），沒寫必填（sh:minCount 1）。結果是？", s: but({ risk: "blank" }),
+      opts: [["stop", "擋下"], ["ask", "轉人工"], ["pass", "通過"]], ans: function (r) { return r.naive.verdict; },
+      fb: "sh:in 只檢查有寫的值，沒寫就沒東西可查。要抓漏填，得另外加 sh:minCount 1。" },
+    { q: "資料庫的過敏欄是 NULL（沒有值）。急診畫面該顯示什麼？", s: but({ allergy: "blank" }),
+      opts: [["pass", "無過敏"], ["ask", "未確認，請補問"], ["stop", "有過敏，禁止用藥"]], ans: function (r) { return r.closed.field.allergy.verdict; },
+      fb: "沒有值就是還沒確認。顯示「無過敏」，等於替病人編了一個答案。" }
+  ];
+  $("quiz").innerHTML = QUIZ.map(function (q, i) {
+    return '<fieldset class="q" data-q="' + i + '"><legend>' + (i + 1) + "．" + esc(q.q) + '</legend><div class="opts">' + q.opts.map(function (o) {
+      return '<button type="button" class="btn" data-v="' + o[0] + '"><span>' + o[1] + "</span><em></em></button>"; }).join("") + '</div><div role="status"><p class="fb"></p></div></fieldset>';
+  }).join("");
+  $("quiz").addEventListener("click", function (e) {
+    var box = e.target.closest("[data-q]"), b = e.target.closest("button"); if (!b) return;
+    var q = QUIZ[box.dataset.q];
+    if (b.classList.contains("try")) {
+      Object.assign(state, q.s); render();
+      document.querySelector(".board").scrollIntoView({ block: "start" }); document.querySelector('input[name="allergy"]:checked').focus({ preventScroll: true }); return;
+    }
+    var ans = q.ans(C.evaluate(q.s)), right = b.dataset.v === ans;
+    box.querySelectorAll("[data-v]").forEach(function (x) {
+      var m = x.dataset.v === ans && right ? "right" : x === b ? "wrong" : "";
+      if (m) x.dataset.mark = m; else delete x.dataset.mark;
+      x.querySelector("em").textContent = m === "right" ? "答對了" : m === "wrong" ? "再想想" : "";
+    });
+    box.querySelector(".fb").textContent = right ? q.fb : "不對。提示：先問「資料裡寫了哪一句，可以支持這個答案？」再選一次。";
+    if (right && !box.querySelector(".try")) box.insertAdjacentHTML("beforeend", '<button type="button" class="btn try">放到上面看依據</button>');
+  });
+
+  $("orules").textContent = C.RULES.map(function (r) { return "# " + r.id + "　" + r.text + "\n如果 " + r.if.map(C.key).join("\n而且 ") + "\n就有 " + C.key(r.then); }).join("\n\n");
+  $("srules").textContent = C.SHAPES.map(C.shapeTurtle).join("\n\n");
+  render();
+})();
+</script>
+</body>
+</html>
