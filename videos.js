@@ -10,9 +10,9 @@ window.SERIES_TRAILER = "";  // 系列前導片 ID（延續型系列）
 
 window.VIDEO_LINKS = {
   u01: { youtube: "_HL8nK2s5Xg", mp4: "", duration: "14:30", sections: [0, 107, 202, 319, 423, 524, 636, 732], noVoice: "", short: "" },
-  u02: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
-  u03: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
-  u04: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
+  u02: { youtube: "Xjk8YMBvR_Y", mp4: "", duration: "14:05", sections: [0, 84, 207, 320, 397, 547, 649, 730], noVoice: "", short: "" },
+  u03: { youtube: "TKK7u5EgSq4", mp4: "", duration: "13:59", sections: [0, 67, 186, 274, 355, 455, 632, 720], noVoice: "", short: "" },
+  u04: { youtube: "XVVjk7bJpKg", mp4: "", duration: "14:37", sections: [0, 92, 205, 315, 433, 561, 679, 777], noVoice: "", short: "" },
   u05: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
   u06: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
   u07: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
