@@ -929,7 +929,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念二：同一份資料，走兩條軌道",
-        "b": "<table class=\"nt\"><thead><tr><th></th><th>推論軌</th><th>檢查軌</th></tr></thead><tbody>\n<tr><td style=\"white-space:nowrap\">工具</td><td>OWL 2 加推理器</td><td>SHACL</td></tr>\n<tr><td style=\"white-space:nowrap\">假設</td><td>開放世界</td><td>封閉世界</td></tr>\n<tr><td>回答的問題</td><td>這筆資料屬於哪一類？有沒有矛盾？</td><td>該填的填了嗎？格式對嗎？</td></tr>\n<tr><td>碰到缺簽核的處方</td><td>不報錯，只表示還不知道有沒有人簽</td><td>規則要求必填時，攔下</td></tr>\n<tr><td style=\"white-space:nowrap\">適合</td><td>疾病分類、找出放錯類別</td><td>轉診單、檢驗單位、AI 草稿的出處</td></tr></tbody></table>\n<p>推理器是一支程式：讀你寫的定義與資料，自動推出沒明寫的結論，例如「第 5 期慢性腎臟病也是慢性腎臟病」。所以<b>不要用推理器當門口警衛</b>，它的工作不是抓漏填。</p>\n<p>檢查規則也會寫漏。上方那條規則實際跑過：保留 <code>sh:minCount 1</code>，沒寫評估的處方被攔下；拿掉這一行，同一張處方就通過，因為 <code>sh:in</code> 只看有寫的值。</p>\n<pre class=\"cy plain\" data-raw>有 sh:minCount 1   → Conforms: False（攔下 rx1）\n沒有 sh:minCount 1 → Conforms: True （rx1 通過）</pre>\n<p>還有一個連帶陷阱：轉換程式如果把空白自動補成 <code>false</code>，後面的規則再嚴也抓不到。來源沒寫，就不要替它填。</p>"
+        "b": "<table class=\"nt\"><thead><tr><th></th><th>推論軌</th><th>檢查軌</th></tr></thead><tbody>\n<tr><td style=\"white-space:nowrap\">工具</td><td>OWL 2 加推理器</td><td>SHACL</td></tr>\n<tr><td style=\"white-space:nowrap\">假設</td><td>開放世界</td><td>封閉世界</td></tr>\n<tr><td>回答的問題</td><td>這筆資料屬於哪一類？有沒有矛盾？</td><td>該填的填了嗎？格式對嗎？</td></tr>\n<tr><td>碰到缺簽核的處方</td><td>不報錯，只表示還不知道有沒有人簽</td><td>規則要求必填時，攔下</td></tr>\n<tr><td style=\"white-space:nowrap\">適合</td><td>疾病分類、找出同時歸進兩個互斥類別的資料</td><td>轉診單、檢驗單位、AI 草稿的出處</td></tr></tbody></table>\n<p>推理器是一支程式：讀你寫的定義與資料，自動推出沒明寫的結論，例如「第 5 期慢性腎臟病也是慢性腎臟病」。所以<b>不要用推理器當門口警衛</b>，它的工作不是抓漏填。</p>\n<p>檢查規則也會寫漏。上方那條規則實際跑過：保留 <code>sh:minCount 1</code>，沒寫評估的處方被攔下；拿掉這一行，同一張處方就通過，因為 <code>sh:in</code> 只看有寫的值。</p>\n<pre class=\"cy plain\" data-raw>有 sh:minCount 1   → Conforms: False（攔下 rx1）\n沒有 sh:minCount 1 → Conforms: True （rx1 通過）</pre>\n<p>還有一個連帶陷阱：轉換程式如果把空白自動補成 <code>false</code>，後面的規則再嚴也抓不到。來源沒寫，就不要替它填。</p>"
       },
       {
         "h": "核心觀念三：兩個編號，是不是同一個人",
@@ -1199,7 +1199,7 @@ window.UNITS = [
       },
       {
         "h": "常見誤解",
-        "b": "<ul>\n<li><b>「病人是人的一種。」</b>病人是角色。同一個人可以同時是病人、家屬和院內員工。</li>\n<li><b>「療程變嚴重了。」</b>改變的是病人，不是過程。過程只有前段、後段。直接覆蓋一個「嚴重度」欄位，就看不到演變；應該每次量測各留一筆。</li>\n<li><b>「分類是學者的事，寫程式用不到。」</b>把「診斷紀錄」和「疾病」設成互斥後，有人放錯類別時，推理器能在測試階段就找出來，不必等上線。</li>\n<li><b>「套了 BFO，資料就會正確。」</b>它只幫你抓出分類矛盾，不會知道 5.8 是不是量錯。</li></ul>"
+        "b": "<ul>\n<li><b>「病人是人的一種。」</b>病人是角色。同一個人可以同時是病人、家屬和院內員工。</li>\n<li><b>「療程變嚴重了。」</b>改變的是病人，不是過程。過程只有前段、後段。直接覆蓋一個「嚴重度」欄位，就看不到演變；應該每次量測各留一筆。</li>\n<li><b>「分類是學者的事，寫程式用不到。」</b>把「診斷紀錄」和「疾病」設成互斥後，同一筆資料被放進兩邊時，推理器能在測試階段就找出矛盾，不必等上線。但<b>只放錯一邊不會報錯</b>，要靠人確認，或另外設檢查。</li>\n<li><b>「套了 BFO，資料就會正確。」</b>它只幫你抓出分類矛盾，不會知道 5.8 是不是量錯。</li></ul>"
       },
       {
         "h": "到職後怎麼用",
