@@ -1720,7 +1720,7 @@ window.UNITS = [
       },
       {
         "h": "核心觀念二：計畫、執行、取消，各記一筆",
-        "b": "<p>常見的錯誤，是只有一張醫囑表，再加一個狀態欄。只要有一支報表忘了排除「已取消」，沒做過的手術就會被算成做過。比較穩的做法是分成三種紀錄：</p>\n<ul><li><b>計畫</b>：醫囑本身。FHIR 用 MedicationRequest、ServiceRequest。</li>\n<li><b>執行</b>：真的做了。給藥用 MedicationAdministration，處置用 Procedure。</li>\n<li><b>取消</b>：也是真的發生過的動作，要記時間、誰取消、為什麼。</li></ul>\n<p><b>放到 FHIR 時：</b>取消醫囑，把 <code>ServiceRequest.status</code> 改成 <code>revoked</code>，<code>MedicationRequest.status</code> 改成 <code>cancelled</code> 或 <code>stopped</code>，誰、何時、為什麼可用 Provenance 記。有些系統會送 <code>status: not-done</code> 的 Procedure 或 MedicationAdministration，意思是「確定沒做」，算件數時一定要排除。</p>\n<p>分開之後，漏接就能查出來。下面這條查詢，連同 IAO 的類別階層一起載入，用上方三張醫囑實際跑過，只列出 <code>Order2</code>（沒載入階層就查不到任何一張）：</p>\n<pre class=\"cy plain\" data-raw>SELECT ?order WHERE {\n  ?order a/rdfs:subClassOf* iao:0000033 .          # 指示類資訊，含醫囑\n  FILTER NOT EXISTS { ?done ex:carriesOut ?order }\n  FILTER NOT EXISTS { ?stop ex:cancels    ?order }\n}</pre>\n<p><code>a/rdfs:subClassOf*</code> 是「屬於這一類，或它底下任何一層」。</p>\n<p>正式使用還要加兩個條件：只看醫囑類別，而且預定時間已經過了，不然會把明天的醫囑也列成漏接。</p>"
+        "b": "<p>常見的錯誤，是只有一張醫囑表，再加一個狀態欄。只要有一支報表忘了排除「已取消」，沒做過的手術就會被算成做過。比較穩的做法是分成三種紀錄：</p>\n<ul><li><b>計畫</b>：醫囑本身。FHIR 用 MedicationRequest、ServiceRequest。</li>\n<li><b>執行</b>：真的做了。給藥用 MedicationAdministration，處置用 Procedure。</li>\n<li><b>取消</b>：也是真的發生過的動作，要記時間、誰取消、為什麼。</li></ul>\n<p><b>放到 FHIR 時：</b>取消醫囑，把 <code>ServiceRequest.status</code> 改成 <code>revoked</code>，<code>MedicationRequest.status</code> 改成 <code>cancelled</code> 或 <code>stopped</code>，誰、何時、為什麼可用 Provenance 記。有些系統會送 <code>status: not-done</code> 的 Procedure 或 MedicationAdministration，意思是「確定沒做」，算件數時一定要排除。</p>\n<p>分開之後，漏接就能查出來。下面這條查詢，連同 IAO 的類別階層一起載入，用上方三張醫囑實際跑過，只列出 <code>Order2</code>（沒載入階層就查不到任何一張）：</p>\n<pre class=\"cy plain\" data-raw>SELECT ?order WHERE {\n  ?order a/rdfs:subClassOf* iao:0000033 .          # 指示類資訊，含醫囑\n  FILTER NOT EXISTS { ?done ex:carriesOut ?order }\n  FILTER NOT EXISTS { ?stop ex:cancels    ?order }\n}</pre>\n<p><code>a/rdfs:subClassOf*</code> 是「屬於這一類，或它底下任何一層」。</p>\n<p>正式使用還要加三個條件：只看醫囑類別；預定時間已經過了，不然會把明天的醫囑也列成漏接；已記錄「確定沒做」（<code>not-done</code>）的也要排除，它有人處理過，不是漏接。</p>"
       },
       {
         "h": "核心觀念三：簽下去，責任就產生了",
@@ -2792,7 +2792,7 @@ window.UNITS = [
       },
       {
         "h": "到職後怎麼用",
-        "b": "<ol>\n<li>訪談時問每個單位一句話：「這個檢驗值如果更正，你們怎麼知道？」答案記在<a href=\"#work/visit\">訪談與盤點</a>。</li>\n<li>先只畫一條線：血鉀到處方到轉診單。確認每一段的依據欄位有沒有真的填。</li>\n<li>用三個反例測試：更正檢驗、取消醫囑、隔一層的文件。漏掉任何一個，就先補線再談自動通知。</li>\n<li>和臨床窗口一起定分級：誰收、多久內要處理、逾時找誰。沒有負責人的提醒不要上線。</li>\n<li>跨院轉診或長照轉銜，先到<a href=\"#work/fhir\">FHIR 速查</a>確認適用的指引與版本。時限類事件另看<a href=\"#work/clock\">事故倒數</a>。</li>\n</ol>"
+        "b": "<ol>\n<li>訪談時問每個單位一句話：「這個檢驗值如果更正，你們怎麼知道？」答案記在<a href=\"#work/visit\">訪談與盤點</a>。</li>\n<li>先只畫兩條線：血鉀到處方、血鉀到轉診單。確認每一條的依據欄位有沒有真的填。</li>\n<li>用三個反例測試：更正檢驗、取消醫囑、隔一層的文件。漏掉任何一個，就先補線再談自動通知。</li>\n<li>和臨床窗口一起定分級：誰收、多久內要處理、逾時找誰。沒有負責人的提醒不要上線。</li>\n<li>跨院轉診或長照轉銜，先到<a href=\"#work/fhir\">FHIR 速查</a>確認適用的指引與版本。時限類事件另看<a href=\"#work/clock\">事故倒數</a>。</li>\n</ol>"
       },
       {
         "h": "教材更正",
